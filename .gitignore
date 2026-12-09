@@ -1,3 +1,19 @@
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local vector database
+chroma_db/
+
+# Environment variables and API keys
+.env
+.env.*
+
+# IDE files
+.vscode/
+.idea/
 # Python cache files
 __pycache__/
 *.py[cod]
