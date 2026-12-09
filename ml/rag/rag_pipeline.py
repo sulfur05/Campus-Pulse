@@ -14,45 +14,74 @@ BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
 
-# Initialize embedding model
-embedding_model = SentenceTransformer("BAAI/bge-base-en-v1.5")
+embedding_model = None
+client = None
+collection = None
+groq_client = None
 
 
-# Connect to ChromaDB
-client = chromadb.PersistentClient(
-    path=str(BASE_DIR / "chroma_db")
-)
+def get_collection():
+    global client, collection
 
-collection = client.get_or_create_collection(
-    name="campus_documents"
-)
+    if collection is None:
+        client = chromadb.PersistentClient(
+            path=str(BASE_DIR / "chroma_db")
+        )
+        collection = client.get_or_create_collection(
+            name="campus_documents"
+        )
+
+    return collection
 
 
-# Initialize Groq
-groq_client = Groq(
-    api_key=os.getenv("GROQ_API_KEY")
-)
+def get_embedding_model():
+    global embedding_model
+
+    if embedding_model is None:
+        embedding_model = SentenceTransformer("BAAI/bge-base-en-v1.5")
+
+    return embedding_model
+
+
+def get_groq_client():
+    global groq_client
+
+    if groq_client is None:
+        api_key = os.getenv("GROQ_API_KEY")
+        if not api_key:
+            raise RuntimeError(
+                "GROQ_API_KEY is not configured. Set it in the environment "
+                "or in ml/rag/.env."
+            )
+        groq_client = Groq(api_key=api_key)
+
+    return groq_client
 
 
 def answer_question(message: str) -> dict:
+    message = message.strip()
+    if not message:
+        return {"answer": "Please enter a question.", "sources": []}
 
     # Check whether the knowledge base contains documents
-    if collection.count() == 0:
+    active_collection = get_collection()
+    collection_count = active_collection.count()
+    if collection_count == 0:
         return {
             "answer": "The campus knowledge base is currently empty.",
             "sources": []
         }
 
     # 1. Generate question embedding
-    question_embedding = embedding_model.encode(
+    question_embedding = get_embedding_model().encode(
         "Represent this sentence for searching relevant passages: "
         + message
     ).tolist()
 
     # 2. Retrieve relevant documents
-    results = collection.query(
+    results = active_collection.query(
         query_embeddings=[question_embedding],
-        n_results=min(3, collection.count())
+        n_results=min(3, collection_count)
     )
 
     documents = results["documents"][0]
@@ -90,7 +119,7 @@ def answer_question(message: str) -> dict:
     context = "\n\n".join(context_parts)
 
     # 5. Generate answer using Groq
-    response = groq_client.chat.completions.create(
+    response = get_groq_client().chat.completions.create(
         model="openai/gpt-oss-20b",
         messages=[
             {
