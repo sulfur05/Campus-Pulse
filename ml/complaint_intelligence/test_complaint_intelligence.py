@@ -140,6 +140,7 @@ class TestExtendedPriority(unittest.TestCase):
     def test_high_priority_complaints(self):
 
         complaints = [
+            "WiFi is not working for me in my room",
             "No water supply in the entire hostel",
             "WiFi unavailable across the entire department",
             "Complete power failure in the building",
@@ -157,7 +158,6 @@ class TestExtendedPriority(unittest.TestCase):
     def test_medium_priority_complaints(self):
 
         complaints = [
-            "WiFi is not working for me in my room",
             "The classroom projector is not working",
             "My hostel room light is not working"
         ]

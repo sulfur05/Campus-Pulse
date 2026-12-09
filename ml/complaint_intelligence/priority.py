@@ -19,6 +19,7 @@ CRITICAL_KEYWORDS = [
 ]
 
 # Major issues affecting multiple people
+# Major issues and Wi-Fi/internet problems
 HIGH_KEYWORDS = [
     "entire building", "whole hostel", "entire hostel",
     "campus-wide", "campus wide",
@@ -28,7 +29,16 @@ HIGH_KEYWORDS = [
     "entire department", "whole department",
     "department-wide", "department wide",
     "all students", "multiple departments",
-    "network outage", "internet outage"
+    "network outage", "internet outage",
+
+    # Wi-Fi and internet issues are always High priority
+    "wifi", "wi-fi", "wi fi",
+    "internet not working", "internet is not working",
+    "no internet", "slow internet",
+    "internet connectivity", "wifi issue",
+    "wifi not working", "wifi is not working",
+    "wifi keeps disconnecting",
+    "unstable wifi", "unstable internet"
 ]
 
 # Minor requests and cosmetic issues
