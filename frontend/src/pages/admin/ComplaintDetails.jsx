@@ -20,7 +20,10 @@ import {
 import {
   getComplaintById,
   updateComplaintStatus,
+  assignComplaint,
+  getComplaintAssignments,
 } from "../../api/adminComplaints";
+import ComplaintActivity from "../../components/ComplaintActivity";
 
 import AdminStatusBadge from "../../components/admin/AdminStatusBadge";
 
@@ -84,6 +87,11 @@ export default function ComplaintDetails() {
   const [saving, setSaving] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [updateError, setUpdateError] = useState("");
+  const [assignmentHistory, setAssignmentHistory] = useState([]);
+  const [department, setDepartment] = useState("");
+  const [assignee, setAssignee] = useState("");
+  const [assignmentBusy, setAssignmentBusy] = useState(false);
+  const [assignmentMessage, setAssignmentMessage] = useState("");
 
   async function loadComplaint() {
     try {
@@ -93,10 +101,30 @@ export default function ComplaintDetails() {
       const data = await getComplaintById(id);
       setComplaint(data);
       setNewStatus(data.status || "Received");
+      setDepartment(data.department || "");
+      const history = await getComplaintAssignments(id).catch(() => []);
+      setAssignmentHistory(history);
+      setAssignee(history[0]?.assignee || "");
     } catch (err) {
       setError(err.message || "Unable to load complaint details.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleAssignment(e) {
+    e.preventDefault();
+    try {
+      setAssignmentBusy(true);
+      setAssignmentMessage("");
+      const record = await assignComplaint(id, { department, assignee });
+      setAssignmentHistory((history) => [record, ...history]);
+      setComplaint((current) => ({ ...current, department: record.department }));
+      setAssignmentMessage("Assignment saved.");
+    } catch (err) {
+      setUpdateError(err.message || "Could not save assignment.");
+    } finally {
+      setAssignmentBusy(false);
     }
   }
 
@@ -214,6 +242,8 @@ export default function ComplaintDetails() {
             </p>
           </section>
 
+          <ComplaintActivity key={`${complaint.id}-${complaint.updated_at}`} complaintId={complaint.id} defaultOpen />
+
           {/* Complaint Information */}
           <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
             <h2 className="font-bold text-slate-900 mb-5">
@@ -294,6 +324,28 @@ export default function ComplaintDetails() {
         {/* Admin Actions */}
         <div className="space-y-6">
 
+          <section className="bg-white rounded-2xl border border-slate-200 p-5">
+            <h2 className="font-bold text-slate-900 mb-4">Department and staff assignment</h2>
+            <form onSubmit={handleAssignment} className="space-y-3">
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-600">Department</label>
+                <input value={department} onChange={(e) => setDepartment(e.target.value)} required maxLength={100} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" placeholder="e.g. IT Support" />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-600">Staff member (optional)</label>
+                <input value={assignee} onChange={(e) => setAssignee(e.target.value)} maxLength={160} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" placeholder="Name or staff email" />
+              </div>
+              <button disabled={assignmentBusy || !department.trim()} className="w-full rounded-lg bg-slate-900 px-3 py-2.5 text-sm font-semibold text-white disabled:opacity-50">
+                {assignmentBusy ? "Saving..." : "Save assignment"}
+              </button>
+              {assignmentMessage && <p className="text-xs text-emerald-700">{assignmentMessage}</p>}
+              {assignmentHistory.length > 0 && <div className="border-t border-slate-100 pt-3 text-xs text-slate-500">
+                <p className="mb-2 font-semibold text-slate-700">Assignment history</p>
+                {assignmentHistory.map((item) => <p key={item.id} className="mb-1">{formatDate(item.created_at)} · {item.department}{item.assignee ? ` · ${item.assignee}` : ""}</p>)}
+              </div>}
+            </form>
+          </section>
+
           {/* Status Update */}
           <section className="bg-white rounded-2xl border border-slate-200 p-5">
             <div className="flex items-center gap-2 mb-4">
@@ -369,55 +421,6 @@ export default function ComplaintDetails() {
             </form>
           </section>
 
-          {/* Status Timeline */}
-          <section className="bg-white rounded-2xl border border-slate-200 p-5">
-            <div className="flex items-center gap-2 mb-5">
-              <Clock3 size={19} className="text-blue-700" />
-              <h2 className="font-bold text-slate-900">
-                Status Timeline
-              </h2>
-            </div>
-
-            <div className="space-y-5">
-              <div className="flex gap-3">
-                <div className="w-7 h-7 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-                  <CheckCircle2 size={15} />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-800">
-                    Complaint Received
-                  </p>
-                  <p className="text-xs text-slate-500 mt-1">
-                    {formatDate(complaint.created_at)}
-                  </p>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Complaint submitted successfully.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-3">
-                <div className="w-7 h-7 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
-                  <Clock3 size={15} />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-800">
-                    Current Status
-                  </p>
-                  <div className="mt-2">
-                    <AdminStatusBadge status={complaint.status} />
-                  </div>
-                  <p className="text-xs text-slate-500 mt-2">
-                    Last updated: {formatDate(complaint.updated_at)}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-[11px] text-slate-400 mt-5 pt-4 border-t border-slate-100">
-              Full status history will be available once the backend history endpoint is implemented.
-            </p>
-          </section>
         </div>
       </div>
     </div>
