@@ -9,6 +9,7 @@ import {
   XCircle,
   ArrowUpDown,
   RotateCcw,
+  Copy,
 } from "lucide-react";
 
 import { getAllComplaints } from "../../api/adminComplaints";
@@ -211,14 +212,31 @@ export default function AllComplaints() {
           </p>
         </div>
 
-        <button
-          onClick={loadComplaints}
-          disabled={loading}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-        >
-          <RotateCcw size={16} />
-          Refresh
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button
+            onClick={() => navigate("/admin/analytics")}
+            className="inline-flex items-center gap-2 rounded-lg bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-800"
+          >
+            Analytics
+          </button>
+          
+          <button
+            onClick={() => navigate("/admin/complaints/duplicates")}
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+          >
+            <Copy size={16} />
+            Review Duplicates
+          </button>
+
+          <button
+            onClick={loadComplaints}
+            disabled={loading}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            <RotateCcw size={16} />
+            Refresh
+          </button>
+        </div>
       </div>
 
       {/* Statistics */}

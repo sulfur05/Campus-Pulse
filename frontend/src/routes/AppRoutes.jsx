@@ -10,7 +10,9 @@ import CampusChat from "../pages/student/CampusChat";
 import AdminLogin from "../pages/admin/AdminLogin";
 import CollegeOverview from "../pages/admin/CollegeOverview";
 import AllComplaints from "../pages/admin/AllComplaints";
-
+import ComplaintDetails from "../pages/admin/ComplaintDetails";
+import DuplicateComplaints from "../pages/admin/DuplicateComplaints";
+import ComplaintAnalytics from "../pages/admin/ComplaintAnalytics";
 
 function ProtectedStudentRoute({ children }) {
   const { isVerifiedStudent } = useAuth();
@@ -33,7 +35,10 @@ export default function AppRoutes() {
         {/* Admin Portal (Reserved for Nakshatra) */}
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<CollegeOverview />} />
+          <Route path="complaints/:id" element={<ComplaintDetails />} />
           <Route path="complaints" element={<AllComplaints />} />
+          <Route path="complaints/duplicates" element={<DuplicateComplaints />} />
+          <Route path="analytics" element={<ComplaintAnalytics />} />
         </Route>
 
         {/* Public Student Verification */}
