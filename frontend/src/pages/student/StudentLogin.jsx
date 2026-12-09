@@ -77,7 +77,7 @@ export default function StudentLogin() {
           </button>
           <button
             type="button"
-            onClick={() => navigate("/admin")}
+            onClick={() => navigate("/admin/login")}
             className="py-2 rounded-lg text-slate-500 hover:text-slate-800 transition"
           >
             Admin Portal →

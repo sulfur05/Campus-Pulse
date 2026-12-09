@@ -7,6 +7,7 @@ import StudentDashboard from "../pages/student/StudentDashboard";
 import ReportComplaint from "../pages/student/ReportComplaint";
 import TrackComplaints from "../pages/student/TrackComplaints";
 import CampusChat from "../pages/student/CampusChat";
+import AdminLogin from "../pages/admin/AdminLogin";
 
 function AdminHome() {
   return <h1 className="text-2xl font-bold">Admin Portal</h1>;
@@ -26,6 +27,9 @@ export default function AppRoutes() {
       <Routes>
         {/* Default Landing */}
         <Route path="/" element={<Navigate to="/student/login" replace />} />
+
+        {/*Admin Login */}
+        <Route path="/admin/login" element={<AdminLogin />} />
 
         {/* Admin Portal (Reserved for Nakshatra) */}
         <Route path="/admin" element={<AdminLayout />}>
