@@ -9,6 +9,7 @@ import TrackComplaints from "../pages/student/TrackComplaints";
 import CampusChat from "../pages/student/CampusChat";
 import AdminLogin from "../pages/admin/AdminLogin";
 import CollegeOverview from "../pages/admin/CollegeOverview";
+import AllComplaints from "../pages/admin/AllComplaints";
 
 
 function ProtectedStudentRoute({ children }) {
@@ -32,6 +33,7 @@ export default function AppRoutes() {
         {/* Admin Portal (Reserved for Nakshatra) */}
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<CollegeOverview />} />
+          <Route path="complaints" element={<AllComplaints />} />
         </Route>
 
         {/* Public Student Verification */}
