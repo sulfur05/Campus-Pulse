@@ -24,13 +24,19 @@ CLASSIFICATION_MARGIN = 0.05
 
 CATEGORY_DESCRIPTIONS = {
     "C01": (
-        "Internet connectivity problems, WiFi not working, "
-        "network outages, slow internet, router and network issues."
+        "Internet and Wi-Fi connectivity problems in any campus "
+        "location including hostels, hostel rooms, classrooms, "
+        "library, laboratories and offices. Includes Wi-Fi not "
+        "working, slow internet, frequent disconnections, weak "
+        "Wi-Fi signals, network outages, router problems and "
+        "unstable internet connectivity."
     ),
 
     "C02": (
-        "Hostel accommodation problems, room allocation, "
-        "hostel facilities, hostel management and room-related issues."
+        "Hostel accommodation and management problems including "
+        "room allocation, room changes, hostel maintenance, "
+        "hostel facilities, hostel administration and accommodation "
+        "related issues, excluding internet and Wi-Fi connectivity."
     ),
 
     "C03": (

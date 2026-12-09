@@ -1,8 +1,15 @@
-# Python virtual environments
+
+
+# SQLite database
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
 .venv/
 venv/
-__pycache__/
-*.pyc
 
 # Local vector database
 chroma_db/
@@ -14,6 +21,3 @@ chroma_db/
 # IDE files
 .vscode/
 .idea/
-# Python cache files
-__pycache__/
-*.py[cod]

@@ -1,5 +1,5 @@
-const API_BASE_URL = "http://localhost:8000";
-export const USE_MOCK = true; // Flip to false when Riya's FastAPI is running
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+const USE_MOCK = import.meta.env.VITE_CHAT_USE_MOCK === "true";
 
 export async function askCampusAssistant(message) {
   const requestBody = { message };
@@ -22,16 +22,18 @@ export async function askCampusAssistant(message) {
     };
   }
 
-  const token = localStorage.getItem("campuspulse_token");
   const response = await fetch(`${API_BASE_URL}/chat`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(requestBody),
   });
 
-  if (!response.ok) throw new Error("Failed to get answer from Campus Assistant.");
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    throw new Error(
+      error?.detail || "Failed to get answer from Campus Assistant."
+    );
+  }
+
   return response.json();
 }

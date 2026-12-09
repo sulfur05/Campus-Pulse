@@ -7,10 +7,12 @@ import StudentDashboard from "../pages/student/StudentDashboard";
 import ReportComplaint from "../pages/student/ReportComplaint";
 import TrackComplaints from "../pages/student/TrackComplaints";
 import CampusChat from "../pages/student/CampusChat";
-
-function AdminHome() {
-  return <h1 className="text-2xl font-bold">Admin Portal</h1>;
-}
+import AdminLogin from "../pages/admin/AdminLogin";
+import CollegeOverview from "../pages/admin/CollegeOverview";
+import AllComplaints from "../pages/admin/AllComplaints";
+import ComplaintDetails from "../pages/admin/ComplaintDetails";
+import DuplicateComplaints from "../pages/admin/DuplicateComplaints";
+import ComplaintAnalytics from "../pages/admin/ComplaintAnalytics";
 
 function ProtectedStudentRoute({ children }) {
   const { isVerifiedStudent } = useAuth();
@@ -27,9 +29,16 @@ export default function AppRoutes() {
         {/* Default Landing */}
         <Route path="/" element={<Navigate to="/student/login" replace />} />
 
+        {/*Admin Login */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+
         {/* Admin Portal (Reserved for Nakshatra) */}
         <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminHome />} />
+          <Route index element={<CollegeOverview />} />
+          <Route path="complaints/:id" element={<ComplaintDetails />} />
+          <Route path="complaints" element={<AllComplaints />} />
+          <Route path="complaints/duplicates" element={<DuplicateComplaints />} />
+          <Route path="analytics" element={<ComplaintAnalytics />} />
         </Route>
 
         {/* Public Student Verification */}

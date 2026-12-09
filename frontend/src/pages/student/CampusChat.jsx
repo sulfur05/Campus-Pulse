@@ -42,7 +42,7 @@ export default function CampusChat() {
         ...prev,
         {
           role: "assistant",
-          text: "Sorry, I couldn't reach the campus knowledge base right now. Please try again.",
+          text: err.message || "Sorry, I couldn't reach the campus knowledge base right now. Please try again.",
           sources: [],
         },
       ]);
