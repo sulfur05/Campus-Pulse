@@ -4,3 +4,8 @@ sqlalchemy
 pydantic
 python-dotenv
 python-multipart
+sentence-transformers
+scikit-learn
+chromadb
+pymupdf
+groq
