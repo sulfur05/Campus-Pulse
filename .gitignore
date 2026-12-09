@@ -1,9 +1,23 @@
 
+
 # SQLite database
 *.db
 *.sqlite
 *.sqlite3
 
+# Python cache and virtual environments
 __pycache__/
 *.py[cod]
+.venv/
+venv/
 
+# Local vector database
+chroma_db/
+
+# Environment variables and API keys
+.env
+.env.*
+
+# IDE files
+.vscode/
+.idea/
