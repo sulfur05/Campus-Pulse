@@ -1,17 +1,25 @@
-import { Outlet } from 'react-router-dom'
+
+import { Outlet } from "react-router-dom";
+import AdminSidebar from "../components/admin/AdminSidebar";
+import AdminNavbar from "../components/admin/AdminNavbar";
 
 function AdminLayout() {
   return (
-    <div className="min-h-screen">
-      <header className="p-4 bg-slate-900 text-white">
-        CampusPulse Admin
-      </header>
+    <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+      {/* Sidebar */}
+      <AdminSidebar />
 
-      <main className="p-6">
-        <Outlet />
-      </main>
+      {/* Right Section */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        <AdminNavbar />
+
+        {/* Page Content */}
+        <main className="flex-1 p-6 md:p-8 max-w-7xl w-full mx-auto">
+          <Outlet />
+        </main>
+      </div>
     </div>
-  )
+  );
 }
 
-export default AdminLayout
+export default AdminLayout;
