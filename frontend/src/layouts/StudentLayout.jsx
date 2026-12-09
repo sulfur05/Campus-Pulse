@@ -1,13 +1,17 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import StudentNotifications from "../components/student/StudentNotifications";
 
 export default function StudentLayout() {
   const { user, isVerifiedStudent, logout } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
-    navigate("/student/login");
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } finally {
+      navigate("/student/login");
+    }
   };
 
   // Render clean full-screen wrapper when on StudentLogin
@@ -68,7 +72,7 @@ export default function StudentLayout() {
                 ✓ Verified
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">{user?.roll_number}</p>
+            <p className="text-xs text-slate-400 mt-0.5">{user?.roll_number || user?.email}</p>
           </div>
           <button
             onClick={handleLogout}
@@ -81,6 +85,7 @@ export default function StudentLayout() {
 
       {/* Main Content */}
       <main className="flex-1 p-6 md:p-8 max-w-6xl w-full mx-auto">
+        <StudentNotifications />
         <Outlet />
       </main>
     </div>

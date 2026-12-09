@@ -1,5 +1,6 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { getAdminStats } from "../../api/adminComplaints";
 import {
   ResponsiveContainer,
   BarChart,
@@ -71,12 +72,17 @@ const COLORS = [
 
 export default function ComplaintAnalytics() {
   const [period, setPeriod] = useState("6 months");
+  const [liveStats, setLiveStats] = useState(null);
+
+  useEffect(() => {
+    getAdminStats().then(setLiveStats).catch(() => setLiveStats(null));
+  }, []);
 
   const stats = useMemo(() => {
-    const total = 1248;
-    const resolved = 948;
-    const pending = 185;
-    const inProgress = 115;
+    const total = liveStats?.total_complaints ?? 0;
+    const resolved = liveStats?.resolved ?? 0;
+    const pending = liveStats?.pending ?? 0;
+    const inProgress = liveStats?.in_progress ?? 0;
 
     return {
       total,
@@ -85,7 +91,12 @@ export default function ComplaintAnalytics() {
       inProgress,
       resolutionRate: Math.round((resolved / total) * 100),
     };
-  }, []);
+  }, [liveStats]);
+
+  const liveCategoryData = liveStats?.by_category?.map((item) => ({
+    name: item.category,
+    value: item.count,
+  })) ?? [];
 
   const displayedMonthlyData =
     period === "3 months" ? monthlyData.slice(-3) : monthlyData;
@@ -151,8 +162,9 @@ export default function ComplaintAnalytics() {
           Demonstration analytics
         </p>
         <p className="mt-1 text-xs text-blue-800">
-          Charts and figures currently use sample data. They are not live
-          statistics from the backend.
+          Summary metrics and category counts are loaded from the backend.
+          Trend, priority, and department charts use illustrative data because
+          the API does not provide those breakdowns yet.
         </p>
       </div>
 
@@ -296,7 +308,7 @@ export default function ComplaintAnalytics() {
 
           <ResponsiveContainer width="100%" height={310}>
             <BarChart
-              data={categoryData}
+              data={liveCategoryData.length ? liveCategoryData : categoryData}
               layout="vertical"
               margin={{ left: 15, right: 20 }}
             >

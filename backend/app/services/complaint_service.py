@@ -1,7 +1,12 @@
+import logging
+
 from sqlalchemy.orm import Session
 from app import models
 from app.schemas.complaint import ComplaintCreate
 from app.services.classification_service import analyze_new_complaint
+from app.services.email_service import send_email
+
+logger = logging.getLogger(__name__)
 
 ALLOWED_STATUSES = {
     "Received",
@@ -37,6 +42,22 @@ def create_complaint(
     )
 
     db.add(new_complaint)
+    db.flush()
+    db.add(models.ComplaintUpdate(
+        complaint_id=new_complaint.id,
+        old_status=None,
+        new_status=new_complaint.status,
+        remarks="Complaint submitted",
+        updated_by=student_id,
+    ))
+    for possible_duplicate in analysis["possible_duplicates"]:
+        matched_id = possible_duplicate.get("complaint_id")
+        if matched_id and int(matched_id) != new_complaint.id:
+            db.add(models.DuplicateReview(
+                complaint_id=new_complaint.id,
+                matched_complaint_id=int(matched_id),
+                similarity=float(possible_duplicate["similarity"]),
+            ))
     db.commit()
     db.refresh(new_complaint)
 
@@ -87,6 +108,9 @@ def update_complaint_status(
 
     old_status = complaint.status
 
+    if old_status == new_status and not (remarks and remarks.strip()):
+        return complaint
+
     complaint.status = new_status
 
     update_record = models.ComplaintUpdate(
@@ -98,7 +122,27 @@ def update_complaint_status(
     )
 
     db.add(update_record)
+    if old_status != new_status:
+        notification = models.StudentNotification(
+            user_id=complaint.student_id,
+            complaint_id=complaint_id,
+            title=f"Complaint #{complaint_id} status updated",
+            message=f"Your complaint status changed from {old_status} to {new_status}.",
+        )
+        db.add(notification)
     db.commit()
     db.refresh(complaint)
+
+    if old_status != new_status:
+        student = db.query(models.User).filter_by(id=complaint.student_id).first()
+        if student:
+            try:
+                send_email(
+                    student.email,
+                    f"CampusPulse complaint #{complaint_id}: {new_status}",
+                    f"The status of your complaint, ‘{complaint.title}’, changed from {old_status} to {new_status}.",
+                )
+            except Exception:
+                logger.exception("Could not send complaint status email for complaint %s", complaint_id)
 
     return complaint

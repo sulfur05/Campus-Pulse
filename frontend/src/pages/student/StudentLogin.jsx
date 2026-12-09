@@ -28,7 +28,7 @@ export default function StudentLogin() {
     setLoading(true);
     try {
       const res = await requestStudentOTP(email, rollNumber);
-      setInfoMessage(`${res.message} (${res.mockHint || "Check inbox"})`);
+      setInfoMessage(res.message);
       setStep(2);
       setTimer(30);
     } catch (err) {
@@ -44,7 +44,7 @@ export default function StudentLogin() {
     setLoading(true);
     try {
       const res = await verifyStudentOTP(email, rollNumber, otp);
-      loginVerifiedStudent(res.user, res.token);
+      loginVerifiedStudent(res.user);
       navigate("/student/dashboard");
     } catch (err) {
       setError(err.message);

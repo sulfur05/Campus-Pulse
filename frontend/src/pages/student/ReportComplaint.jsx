@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { submitComplaint } from "../../api/complaints";
+import { submitComplaint, uploadComplaintAttachments } from "../../api/complaints";
 import ComplaintResultModal from "../../components/student/ComplaintResultModal";
 
 export default function ReportComplaint() {
@@ -12,6 +12,7 @@ export default function ReportComplaint() {
   const [submitting, setSubmitting] = useState(false);
   const [submittedResult, setSubmittedResult] = useState(null);
   const [error, setError] = useState("");
+  const [files, setFiles] = useState([]);
 
   const locations = [
     "Block A - Reading Hall",
@@ -36,6 +37,14 @@ export default function ReportComplaint() {
       setSubmittedResult(result);
       setTitle("");
       setDescription("");
+      if (files.length) {
+        try {
+          await uploadComplaintAttachments(result.id, files);
+          setFiles([]);
+        } catch (uploadError) {
+          setError(`Complaint submitted, but its attachments could not be uploaded: ${uploadError.message}`);
+        }
+      }
     } catch (err) {
       setError(err.message);
     } finally {
@@ -71,6 +80,12 @@ export default function ReportComplaint() {
             onChange={(e) => setTitle(e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold uppercase text-slate-600 mb-1.5">Attachments <span className="font-normal normal-case text-slate-400">(Optional)</span></label>
+          <input type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp" onChange={(e) => setFiles(Array.from(e.target.files || []))} className="w-full text-sm text-slate-600" />
+          <p className="mt-1 text-xs text-slate-400">PDF, PNG, JPG, or WEBP · up to 8 MB each · maximum 5 files</p>
         </div>
 
         <div>

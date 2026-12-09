@@ -15,10 +15,18 @@ import DuplicateComplaints from "../pages/admin/DuplicateComplaints";
 import ComplaintAnalytics from "../pages/admin/ComplaintAnalytics";
 
 function ProtectedStudentRoute({ children }) {
-  const { isVerifiedStudent } = useAuth();
-  if (!isVerifiedStudent) {
+  const { user, isAuthLoading } = useAuth();
+  if (isAuthLoading) return <div className="p-8 text-center text-slate-500">Checking session...</div>;
+  if (!user?.verified || user.role !== "student") {
     return <Navigate to="/student/login" replace />;
   }
+  return children;
+}
+
+function ProtectedAdminRoute({ children }) {
+  const { user, isAuthLoading } = useAuth();
+  if (isAuthLoading) return <div className="p-8 text-center text-slate-500">Checking session...</div>;
+  if (!user?.verified || user.role !== "admin") return <Navigate to="/admin/login" replace />;
   return children;
 }
 
@@ -33,7 +41,7 @@ export default function AppRoutes() {
         <Route path="/admin/login" element={<AdminLogin />} />
 
         {/* Admin Portal (Reserved for Nakshatra) */}
-        <Route path="/admin" element={<AdminLayout />}>
+        <Route path="/admin" element={<ProtectedAdminRoute><AdminLayout /></ProtectedAdminRoute>}>
           <Route index element={<CollegeOverview />} />
           <Route path="complaints/:id" element={<ComplaintDetails />} />
           <Route path="complaints" element={<AllComplaints />} />

@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
 import { getStudentComplaints } from "../../api/complaints";
 import StatusBadge from "../../components/student/StatusBadge";
+import { useAuth } from "../../hooks/useAuth";
+import ComplaintActivity from "../../components/ComplaintActivity";
 
 export default function TrackComplaints() {
   const [complaints, setComplaints] = useState([]);
   const [filter, setFilter] = useState("All");
   const [loading, setLoading] = useState(true);
+  const { user } = useAuth();
 
   useEffect(() => {
-    getStudentComplaints()
+    getStudentComplaints(user.id)
       .then(setComplaints)
       .catch(console.error)
       .finally(() => setLoading(false));
-  }, []);
+  }, [user.id]);
 
   const statuses = ["All", "Received", "Assigned", "Resolved"];
   const filtered = filter === "All" ? complaints : complaints.filter((c) => c.status === filter);
@@ -90,6 +93,7 @@ export default function TrackComplaints() {
                   </span>
                 )}
               </div>
+              <ComplaintActivity key={`${c.id}-${c.updated_at}`} complaintId={c.id} />
             </div>
           ))}
         </div>

@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
+import { loginAdmin } from "../../api/auth";
+import { useAuth } from "../../hooks/useAuth";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");
@@ -10,19 +12,23 @@ export default function AdminLogin() {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
+  const { loginVerifiedStudent } = useAuth();
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
-    // Temporary UI validation.
-    // Actual authentication will be connected to the backend later.
-    if (!email.trim() || !password.trim()) {
-      setError("Please enter both email and password.");
-      return;
+    setLoading(true);
+    try {
+      const result = await loginAdmin(email, password);
+      loginVerifiedStudent(result.user);
+      navigate("/admin");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
-
-    setError("Authentication is not connected yet. Please try again later.");
   };
 
   return (
@@ -103,9 +109,10 @@ export default function AdminLogin() {
 
           <button
             type="submit"
-            className="w-full py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm transition"
+            disabled={loading}
+            className="w-full py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm transition disabled:opacity-50"
           >
-            Sign In
+            {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
 

@@ -88,6 +88,9 @@ export default function AllComplaints() {
   const [priorityFilter, setPriorityFilter] = useState("All");
   const [categoryFilter, setCategoryFilter] = useState("All");
   const [departmentFilter, setDepartmentFilter] = useState("All");
+  const [locationFilter, setLocationFilter] = useState("");
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
   const [sortOrder, setSortOrder] = useState("newest");
 
   async function loadComplaints() {
@@ -159,6 +162,12 @@ export default function AllComplaints() {
       result = result.filter((c) => c.department === departmentFilter);
     }
 
+    if (locationFilter.trim()) {
+      result = result.filter((c) => c.location?.toLowerCase().includes(locationFilter.trim().toLowerCase()));
+    }
+    if (dateFrom) result = result.filter((c) => String(c.created_at).slice(0, 10) >= dateFrom);
+    if (dateTo) result = result.filter((c) => String(c.created_at).slice(0, 10) <= dateTo);
+
     result.sort((a, b) => {
       if (sortOrder === "priority") {
         return PRIORITIES.indexOf(a.priority) - PRIORITIES.indexOf(b.priority);
@@ -178,6 +187,9 @@ export default function AllComplaints() {
     priorityFilter,
     categoryFilter,
     departmentFilter,
+    locationFilter,
+    dateFrom,
+    dateTo,
     sortOrder,
   ]);
 
@@ -198,6 +210,9 @@ export default function AllComplaints() {
     setPriorityFilter("All");
     setCategoryFilter("All");
     setDepartmentFilter("All");
+    setLocationFilter("");
+    setDateFrom("");
+    setDateTo("");
     setSortOrder("newest");
   }
 
@@ -330,6 +345,12 @@ export default function AllComplaints() {
             placeholder="Search by complaint ID, title, student ID, location..."
             className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
           />
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <input value={locationFilter} onChange={(e) => setLocationFilter(e.target.value)} placeholder="Filter by location" className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500" />
+          <label className="flex items-center gap-2 text-xs text-slate-500">From <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-200 px-2 py-2 text-sm text-slate-700" /></label>
+          <label className="flex items-center gap-2 text-xs text-slate-500">To <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-200 px-2 py-2 text-sm text-slate-700" /></label>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
