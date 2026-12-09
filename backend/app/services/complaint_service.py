@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 from app import models
 from app.schemas.complaint import ComplaintCreate
+from app.services.classification_service import analyze_new_complaint
 
 ALLOWED_STATUSES = {
     "Received",
@@ -16,18 +17,34 @@ def create_complaint(
     complaint_data: ComplaintCreate,
     student_id: int
 ):
+    analysis = analyze_new_complaint(
+        db=db,
+        title=complaint_data.title,
+        description=complaint_data.description,
+        location=complaint_data.location
+    )
+
     new_complaint = models.Complaint(
         student_id=student_id,
         title=complaint_data.title,
         description=complaint_data.description,
-        location=complaint_data.location
+        location=complaint_data.location,
+        category=analysis["category"],
+        department=analysis["department"],
+        priority=analysis["priority"],
+        confidence=analysis["confidence"],
+        incident_id=analysis["incident_id"]
     )
 
     db.add(new_complaint)
     db.commit()
     db.refresh(new_complaint)
 
-    return new_complaint
+    return {
+        "complaint": new_complaint,
+        "duplicate_found": analysis["duplicate_found"],
+        "possible_duplicates": analysis["possible_duplicates"]
+    }
 
 def get_student_complaints(db: Session, student_id: int):
     return (

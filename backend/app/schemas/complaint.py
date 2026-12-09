@@ -1,5 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict
+from pydantic import Field
 
 class ComplaintStatusUpdate(BaseModel):
     new_status: str
@@ -27,3 +28,8 @@ class ComplaintResponse(BaseModel):
     updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+class ComplaintSubmissionResponse(BaseModel):
+    complaint: ComplaintResponse
+    duplicate_found: bool
+    possible_duplicates: list[dict] = Field(default_factory=list)

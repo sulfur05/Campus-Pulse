@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from app.schemas.complaint import ComplaintSubmissionResponse
 
 from app.database import get_db
 from app.schemas.complaint import (
@@ -16,7 +17,7 @@ router = APIRouter(
 
 
 # Submit a complaint
-@router.post("/", response_model=ComplaintResponse)
+@router.post("/", response_model=ComplaintSubmissionResponse)
 def create_complaint(
     complaint_data: ComplaintCreate,
     student_id: int,
@@ -24,7 +25,7 @@ def create_complaint(
 ):
     return complaint_service.create_complaint(
         db, complaint_data, student_id
-    )
+)
 
 
 # Get all complaints
