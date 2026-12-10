@@ -1,68 +1,83 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f5f9f7;
-  --color-ink: #071b2b;
-  --color-deep-blue: #071b2b;
-  --color-sea: #167d8d;
-  --color-mint: #cfeae0;
-  --color-muted: #385765;
+  --color-paper: #f5fbfc;
+  --color-ink: #21395d;
+  --color-deep-blue: #21395d;
+  --color-sea: #005a9b;
+  --color-mint: #9fdfee;
+  --color-sky: #60c0e4;
+  --color-accent: #005a9b;
+  --color-accent-hover: #004a80;
+  --color-muted: #4c6b85;
   --font-sans: "Aptos", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Aptos Display", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 
-  --color-slate-50: #f5f9f7;
-  --color-slate-100: #eaf2ef;
-  --color-slate-200: #d7e4e1;
-  --color-slate-300: #bfd2d2;
-  --color-slate-400: #718993;
-  --color-slate-500: #526c77;
-  --color-slate-600: #385765;
-  --color-slate-700: #244555;
-  --color-slate-800: #132f40;
-  --color-slate-900: #071b2b;
-  --color-slate-950: #04131f;
+  --color-slate-50: #f5fbfc;
+  --color-slate-100: #e8f5f7;
+  --color-slate-200: #d2e8ec;
+  --color-slate-300: #b7d8e0;
+  --color-slate-400: #8bb7c7;
+  --color-slate-500: #5f879f;
+  --color-slate-600: #4c6b85;
+  --color-slate-700: #355572;
+  --color-slate-800: #21395d;
+  --color-slate-900: #21395d;
+  --color-slate-950: #172b49;
 
-  --color-blue-50: #f0f8f5;
-  --color-blue-100: #e2f2eb;
-  --color-blue-200: #cfeae0;
-  --color-blue-300: #acd5ca;
-  --color-blue-400: #5b91a3;
-  --color-blue-500: #338596;
-  --color-blue-600: #167d8d;
-  --color-blue-700: #126d7b;
-  --color-blue-800: #0e5969;
-  --color-blue-900: #0a3a4d;
-  --color-blue-950: #071b2b;
+  --color-blue-50: #f1fafc;
+  --color-blue-100: #e0f4f8;
+  --color-blue-200: #c3eaf2;
+  --color-blue-300: #9fdfee;
+  --color-blue-400: #60c0e4;
+  --color-blue-500: #238ab9;
+  --color-blue-600: #0872aa;
+  --color-blue-700: #005a9b;
+  --color-blue-800: #064c7b;
+  --color-blue-900: #21395d;
+  --color-blue-950: #172b49;
 
-  --color-indigo-50: #f0f8f5;
-  --color-indigo-100: #e2f2eb;
-  --color-indigo-200: #cfeae0;
-  --color-indigo-300: #acd5ca;
-  --color-indigo-400: #5b91a3;
-  --color-indigo-500: #338596;
-  --color-indigo-600: #167d8d;
-  --color-indigo-700: #126d7b;
-  --color-indigo-800: #0e5969;
-  --color-indigo-900: #0a3a4d;
-  --color-indigo-950: #071b2b;
+  --color-indigo-50: #f1fafc;
+  --color-indigo-100: #e0f4f8;
+  --color-indigo-200: #c3eaf2;
+  --color-indigo-300: #9fdfee;
+  --color-indigo-400: #60c0e4;
+  --color-indigo-500: #238ab9;
+  --color-indigo-600: #0872aa;
+  --color-indigo-700: #005a9b;
+  --color-indigo-800: #064c7b;
+  --color-indigo-900: #21395d;
+  --color-indigo-950: #172b49;
 
-  --color-emerald-50: #f0f8f5;
-  --color-emerald-100: #e2f2eb;
-  --color-emerald-200: #cfeae0;
-  --color-emerald-300: #acd5ca;
-  --color-emerald-400: #5b91a3;
-  --color-emerald-500: #338596;
-  --color-emerald-600: #167d8d;
-  --color-emerald-700: #126d7b;
-  --color-emerald-800: #0e5969;
-  --color-emerald-900: #0a3a4d;
-  --color-emerald-950: #071b2b;
+  --color-violet-50: #f1fafc;
+  --color-violet-100: #e0f4f8;
+  --color-violet-200: #c3eaf2;
+  --color-violet-300: #9fdfee;
+  --color-violet-400: #60c0e4;
+  --color-violet-500: #238ab9;
+  --color-violet-600: #0872aa;
+  --color-violet-700: #005a9b;
+  --color-violet-800: #064c7b;
+  --color-violet-900: #21395d;
+  --color-violet-950: #172b49;
+
+  --color-emerald-50: #f1fafc;
+  --color-emerald-100: #e0f4f8;
+  --color-emerald-200: #c3eaf2;
+  --color-emerald-300: #9fdfee;
+  --color-emerald-400: #60c0e4;
+  --color-emerald-500: #238ab9;
+  --color-emerald-600: #0872aa;
+  --color-emerald-700: #005a9b;
+  --color-emerald-800: #064c7b;
+  --color-emerald-900: #21395d;
+  --color-emerald-950: #172b49;
 }
 
 :root {
   font-family: "Aptos", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  color: #071b2b;
-  background: #f5f9f7;
+  color: #21395d;
+  background: #f5fbfc;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -74,35 +89,9 @@
 body { margin: 0; min-width: 320px; min-height: 100vh; }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: #cfeae0; color: #071b2b; }
+::selection { background: #9fdfee; color: #21395d; }
 
-.student-rail {
-  background: #071b2b;
-  color: #fff;
-}
-.brand-mark {
-  position: relative;
-  display: grid;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 auto;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 12px;
-  background: #167d8d;
-}
-.brand-mark::before, .brand-mark::after, .brand-mark span {
-  position: absolute;
-  display: block;
-  content: "";
-  width: 5px;
-  border-radius: 5px;
-  background: #cfeae0;
-}
-.brand-mark::before { height: 13px; transform: translate(-8px, 2px); opacity: .65; }
-.brand-mark span { height: 21px; transform: translateY(-1px); }
-.brand-mark::after { height: 16px; transform: translate(8px, 1px); opacity: .8; }
+.student-rail { background: #21395d; color: #fff; }
 .student-nav-link {
   display: inline-flex;
   flex: 0 0 auto;
@@ -110,15 +99,35 @@ button, a { -webkit-tap-highlight-color: transparent; }
   gap: 10px;
   border-radius: 9px;
   padding: 10px 12px;
-  color: rgb(255 255 255 / 63%);
+  color: rgb(255 255 255 / 76%);
   font-size: 13px;
   font-weight: 500;
   text-decoration: none;
   transition: color 160ms ease, background 160ms ease;
 }
-.student-nav-link:hover { color: white; background: rgb(255 255 255 / 7%); }
-.student-nav-link.is-active { color: #071b2b; background: #cfeae0; font-weight: 700; }
+.student-nav-link:hover { color: white; background: rgb(255 255 255 / 10%); }
+.student-nav-link.is-active { color: #21395d; background: #9fdfee; font-weight: 700; }
 .student-nav-link svg { flex: 0 0 auto; }
+.admin-rail { background: #21395d; color: #fff; }
+.admin-nav-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: rgb(255 255 255 / 75%);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 160ms ease, background 160ms ease;
+}
+.admin-nav-link:hover { color: white; background: rgb(255 255 255 / 9%); }
+.admin-nav-link.is-active { color: #21395d; background: #9fdfee; font-weight: 700; }
+.admin-nav-link svg { flex: 0 0 auto; }
+.login-welcome-panel { background: linear-gradient(145deg, #f5fbfc 0%, #e8f5f9 100%); }
+
 @media (min-width: 768px) {
   .student-nav-link { width: 100%; }
+  .admin-nav-link { width: 100%; }
 }

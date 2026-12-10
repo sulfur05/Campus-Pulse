@@ -4,6 +4,7 @@ import {
   LogOut, Search, ShoppingBag, UserRound, ClipboardList,
 } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
+import BrandLogo from "../components/BrandLogo";
 import StudentNotifications from "../components/student/StudentNotifications";
 
 const navItems = [
@@ -32,12 +33,14 @@ export default function StudentLayout() {
   return (
     <div className="min-h-screen bg-paper text-ink md:flex">
       <aside className="student-rail flex shrink-0 flex-col md:sticky md:top-0 md:h-screen md:w-[264px]">
-        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5 md:px-6 md:py-7">
-          <div className="brand-mark" aria-hidden="true"><span /></div>
-          <div>
-            <p className="font-display text-lg font-semibold leading-tight tracking-tight text-white">Campus Pulse</p>
-            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.19em] text-white/45">IIIT Lucknow · Student desk</p>
-          </div>
+        <div className="flex items-center border-b border-white/10 px-5 py-5 md:px-6 md:py-7">
+          <BrandLogo
+            size={38}
+            showText
+            brandName="Campus Pulse"
+            subtitle="IIIT Lucknow · Student desk"
+            tone="light"
+          />
         </div>
 
         <nav aria-label="Student navigation" className="flex gap-1 overflow-x-auto px-3 py-3 md:flex-1 md:flex-col md:gap-1.5 md:overflow-y-auto md:px-3 md:py-6">

@@ -45,7 +45,7 @@ export default function StudentDashboard() {
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-[40px]">Good to see you, {firstName}.</h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-muted">A clearer view of what’s happening across campus—and what needs your attention.</p>
         </div>
-        <Link to="/student/report" className="inline-flex w-fit items-center gap-2 rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-deep-blue">
+        <Link to="/student/report" className="inline-flex w-fit items-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-hover">
           <FilePlus2 size={17} /> Report an issue <ArrowRight size={15} />
         </Link>
       </header>

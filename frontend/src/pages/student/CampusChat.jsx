@@ -130,7 +130,7 @@ export default function CampusChat() {
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-deep-blue disabled:opacity-45"
+          className="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent-hover disabled:opacity-45"
         >
           Send
         </button>

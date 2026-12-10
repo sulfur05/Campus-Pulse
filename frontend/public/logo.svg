@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" fill="none" role="img" aria-label="CampusPulse logo">
+  <defs>
+    <linearGradient id="cp-ci-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#005a9b" />
+      <stop offset="100%" stop-color="#21395d" />
+    </linearGradient>
+    <radialGradient id="cp-ci-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(46 18) rotate(135) scale(34)">
+      <stop offset="0%" stop-color="#9fdfee" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9fdfee" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cp-ci-bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cp-ci-glow)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#9fdfee" stroke-opacity="0.22" stroke-width="1.5" />
+
+  <!-- Geometric "C" for Campus -->
+  <path
+    d="M44.38 18.25 A18.5 18.5 0 1 0 44.38 45.75"
+    stroke="#ffffff"
+    stroke-width="5.5"
+    stroke-linecap="round"
+  />
+
+  <!-- Informatics "i" with academic diamond cap -->
+  <path d="M33.5 20.5 L40.5 24.5 L33.5 28.5 L26.5 24.5 Z" fill="#60c0e4" />
+  <rect x="30.75" y="31.25" width="5.5" height="12.5" rx="2.75" fill="#9fdfee" />
+</svg>

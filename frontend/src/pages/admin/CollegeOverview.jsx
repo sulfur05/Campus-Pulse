@@ -1,284 +1,184 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
-  Users,
-  Building2,
-  ClipboardList,
-  CalendarDays,
-  ArrowUpRight,
+  ArrowRight, ArrowUpRight, BookOpen, CalendarDays, CheckCircle2,
+  ClipboardList, Clock3, FolderKanban, MapPin, Plus, TrendingUp,
 } from "lucide-react";
+import { getAdminStats, getAllComplaints } from "../../api/adminComplaints";
+import { getAdminEvents } from "../../api/events";
+import { useAuth } from "../../hooks/useAuth";
+import AdminStatusBadge from "../../components/admin/AdminStatusBadge";
 
-const stats = [
-  {
-    title: "Total Students",
-    value: "2,450",
-    description: "Across all departments",
-    icon: Users,
-    color: "blue",
-  },
-  {
-    title: "Departments",
-    value: "12",
-    description: "Academic departments",
-    icon: Building2,
-    color: "indigo",
-  },
-  {
-    title: "Pending Complaints",
-    value: "48",
-    description: "Awaiting resolution",
-    icon: ClipboardList,
-    color: "amber",
-  },
-  {
-    title: "Upcoming Events",
-    value: "3",
-    description: "Scheduled campus events",
-    icon: CalendarDays,
-    color: "emerald",
-  },
-];
-
-const complaintStats = [
-  { label: "Pending", value: 48, color: "bg-amber-500" },
-  { label: "In Progress", value: 32, color: "bg-blue-600" },
-  { label: "Resolved", value: 120, color: "bg-emerald-500" },
-];
-
-const upcomingEvents = [
-  {
-    title: "Annual Cultural Fest",
-    date: "12 Dec 2026",
-    venue: "Main Auditorium",
-    category: "Cultural",
-  },
-  {
-    title: "Technical Symposium",
-    date: "18 Dec 2026",
-    venue: "Academic Block",
-    category: "Academic",
-  },
-  {
-    title: "Sports Meet",
-    date: "22 Dec 2026",
-    venue: "Sports Ground",
-    category: "Sports",
-  },
-];
-
-const announcements = [
-  {
-    title: "Semester Registration",
-    description:
-      "Registration details and deadlines for the upcoming semester.",
-    date: "Today",
-  },
-  {
-    title: "Campus Maintenance",
-    description: "Scheduled maintenance work in selected campus areas.",
-    date: "Yesterday",
-  },
-  {
-    title: "Holiday Notice",
-    description: "Updated academic calendar and holiday information.",
-    date: "2 days ago",
-  },
-];
-
-const recentActivity = [
-  "A new campus complaint was submitted.",
-  "A complaint was marked as resolved.",
-  "An upcoming college event was scheduled.",
-];
+const number = (value) => Number(value || 0).toLocaleString("en-IN");
+const shortDate = (value) => new Date(value).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 
 export default function CollegeOverview() {
-  const totalComplaints = complaintStats.reduce(
-    (total, item) => total + item.value,
-    0,
-  );
+  const { user } = useAuth();
+  const [stats, setStats] = useState(null);
+  const [complaints, setComplaints] = useState([]);
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [statsError, setStatsError] = useState("");
+  const [eventsError, setEventsError] = useState("");
+
+  useEffect(() => {
+    Promise.allSettled([getAdminStats(), getAllComplaints(), getAdminEvents("published")]).then(([statsResult, complaintsResult, eventsResult]) => {
+      if (statsResult.status === "fulfilled") setStats(statsResult.value);
+      else setStatsError(statsResult.reason?.message || "Complaint summary could not be loaded.");
+
+      if (complaintsResult.status === "fulfilled") setComplaints(complaintsResult.value);
+      else setStatsError((current) => current || complaintsResult.reason?.message || "Recent reports could not be loaded.");
+
+      if (eventsResult.status === "fulfilled") setEvents(eventsResult.value);
+      else setEventsError(eventsResult.reason?.message || "Upcoming events could not be loaded.");
+      setLoading(false);
+    });
+  }, []);
+
+  const upcomingEvents = useMemo(() => events
+    .filter((event) => new Date(event.starts_at) >= new Date())
+    .sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at))
+    .slice(0, 4), [events]);
+
+  const categories = useMemo(() => [...(stats?.by_category || [])]
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 5), [stats]);
+
+  const categoryMaximum = Math.max(1, ...categories.map((item) => item.count));
+  const firstName = user?.name?.trim().split(/\s+/)[0] || "there";
+  const today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+  const total = stats?.total_complaints || 0;
+  const resolved = stats?.resolved || 0;
+  const resolutionRate = total ? Math.round((resolved / total) * 100) : 0;
+
+  const metrics = [
+    { label: "Total reports", value: stats?.total_complaints, note: "All campus reports", icon: ClipboardList, tone: "blue" },
+    { label: "Awaiting review", value: stats?.pending, note: "Needs administrator attention", icon: Clock3, tone: "sand" },
+    { label: "In progress", value: stats?.in_progress, note: "Assigned and being handled", icon: FolderKanban, tone: "sky" },
+    { label: "Resolved", value: stats?.resolved, note: `${resolutionRate}% of all reports`, icon: CheckCircle2, tone: "mint" },
+  ];
 
   return (
-    <div className="space-y-8">
-      {/* Welcome Header */}
-      <section>
-        <h1 className="text-2xl font-bold text-slate-900">College Overview</h1>
-        <p className="text-sm text-slate-500 mt-1">
-          Here's what's happening across your campus today.
-        </p>
+    <div className="space-y-6 md:space-y-8">
+      <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-sea">{today} <span className="px-1.5 text-slate-300">/</span> Admin workspace</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-[38px]">Welcome back, {firstName}.</h2>
+          <p className="mt-2 text-sm text-muted">A live view of reports and what’s coming up on campus.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/admin/complaints" className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-deep-blue transition hover:border-sea hover:bg-blue-50"><ClipboardList size={16} /> Review reports</Link>
+          <Link to="/admin/events" className="inline-flex items-center gap-2 rounded-lg bg-accent px-3.5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-hover"><Plus size={16} /> Add event</Link>
+        </div>
       </section>
 
-      {/* Statistics Cards */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-        {stats.map((item) => {
-          const Icon = item.icon;
+      {statsError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{statsError}</p>}
 
-          const iconColors = {
-            blue: "bg-blue-100 text-blue-700",
-            indigo: "bg-indigo-100 text-indigo-700",
-            amber: "bg-amber-100 text-amber-700",
-            emerald: "bg-emerald-100 text-emerald-700",
-          };
+      <section aria-label="Complaint metrics" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {metrics.map(({ label, value, note, icon: Icon, tone }) => (
+          <MetricCard key={label} label={label} value={value} note={note} icon={Icon} tone={tone} loading={loading} />
+        ))}
+      </section>
 
-          return (
-            <div
-              key={item.title}
-              className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"
-            >
-              <div className="flex items-center justify-between">
-                <div className={`p-3 rounded-xl ${iconColors[item.color]}`}>
-                  <Icon size={22} />
+      <section className="grid gap-5 xl:grid-cols-[1.05fr_.95fr]">
+        <article className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
+          <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-5 sm:px-6">
+            <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sea">Report health</p><h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">Complaint overview</h3><p className="mt-1 text-xs text-muted">Breakdown by category</p></div>
+            <div className="rounded-xl bg-blue-50 px-3 py-2 text-right"><p className="font-display text-xl font-semibold tabular-nums text-ink">{loading ? "—" : `${resolutionRate}%`}</p><p className="text-[9px] font-bold uppercase tracking-wide text-muted">Resolved</p></div>
+          </div>
+
+          {loading ? <div className="space-y-5 p-5 sm:p-6">{[0, 1, 2, 3].map((item) => <div key={item} className="h-8 animate-pulse rounded-lg bg-slate-100" />)}</div> : categories.length ? (
+            <div className="space-y-5 p-5 sm:p-6">
+              {categories.map((item) => (
+                <div key={item.category}>
+                  <div className="mb-2 flex items-center justify-between gap-3 text-xs"><span className="truncate font-medium text-ink">{item.category}</span><span className="shrink-0 font-semibold tabular-nums text-muted">{number(item.count)}</span></div>
+                  <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-sea" style={{ width: `${Math.max(4, (item.count / categoryMaximum) * 100)}%` }} /></div>
                 </div>
-
-                <ArrowUpRight size={18} className="text-slate-400" />
-              </div>
-
-              <p className="text-sm text-slate-500 mt-5">{item.title}</p>
-
-              <h2 className="text-3xl font-bold text-slate-900 mt-1">
-                {item.value}
-              </h2>
-
-              <p className="text-xs text-slate-400 mt-2">{item.description}</p>
+              ))}
+              <Link to="/admin/analytics" className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-sea hover:text-ink">Open complaint analytics <ArrowRight size={14} /></Link>
             </div>
-          );
-        })}
+          ) : <EmptyState icon={ClipboardList} title="No complaint data yet" detail="Category trends will appear when reports are submitted." />}
+        </article>
+
+        <article className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-5 sm:px-6">
+            <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sea">Needs attention</p><h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">Latest reports</h3><p className="mt-1 text-xs text-muted">Most recently submitted campus issues</p></div>
+            <Link to="/admin/complaints" aria-label="View all reports" className="rounded-lg p-2 text-sea transition hover:bg-blue-50 hover:text-ink"><ArrowUpRight size={18} /></Link>
+          </div>
+          {loading ? <div className="space-y-3 p-5 sm:p-6">{[0, 1, 2].map((item) => <div key={item} className="h-14 animate-pulse rounded-lg bg-slate-100" />)}</div> : complaints.length ? (
+            <div className="divide-y divide-slate-100">
+              {complaints.slice(0, 4).map((complaint) => (
+                <Link key={complaint.id} to={`/admin/complaints/${complaint.id}`} className="group flex items-center justify-between gap-3 px-5 py-4 transition hover:bg-slate-50 sm:px-6">
+                  <div className="min-w-0"><p className="text-[10px] font-mono text-muted">REPORT #{complaint.id}</p><p className="mt-1 truncate text-sm font-semibold text-ink group-hover:text-sea">{complaint.title}</p><p className="mt-1 flex items-center gap-1 truncate text-xs text-muted"><MapPin size={12} /> {complaint.location || "Location not specified"}</p></div>
+                  <div className="flex shrink-0 flex-col items-end gap-2"><AdminStatusBadge status={complaint.status} /><span className="text-[10px] text-muted">{shortDate(complaint.created_at)}</span></div>
+                </Link>
+              ))}
+            </div>
+          ) : <EmptyState icon={CheckCircle2} title="You're all caught up" detail="New campus reports will show here." />}
+        </article>
       </section>
 
-      {/* Complaint Overview */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-lg font-bold text-slate-900">
-              Complaint Overview
-            </h2>
-            <p className="text-sm text-slate-500 mt-1">
-              Summary of campus complaints
-            </p>
+      <section className="grid gap-5 xl:grid-cols-[1fr_.72fr]">
+        <article className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-5 sm:px-6">
+            <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sea">On the calendar</p><h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">Upcoming events</h3><p className="mt-1 text-xs text-muted">Published events with upcoming dates</p></div>
+            <Link to="/admin/events" aria-label="Manage events" className="rounded-lg p-2 text-sea transition hover:bg-blue-50 hover:text-ink"><CalendarDays size={18} /></Link>
           </div>
-
-          <span className="text-sm font-semibold text-slate-700">
-            {totalComplaints} Total
-          </span>
-        </div>
-
-        <div className="flex h-3 rounded-full overflow-hidden bg-slate-100">
-          {complaintStats.map((item) => (
-            <div
-              key={item.label}
-              className={item.color}
-              style={{ width: `${(item.value / totalComplaints) * 100}%` }}
-            />
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-6">
-          {complaintStats.map((item) => (
-            <div key={item.label} className="flex items-center gap-3">
-              <span className={`w-3 h-3 rounded-full ${item.color}`} />
-
-              <div>
-                <p className="text-sm text-slate-500">{item.label}</p>
-                <p className="text-xl font-bold text-slate-900">{item.value}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Upcoming Events and Announcements */}
-      <section className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        {/* Upcoming Events */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <div className="flex items-center justify-between mb-5">
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">
-                Upcoming Events
-              </h2>
-              <p className="text-sm text-slate-500 mt-1">
-                What's happening on campus
-              </p>
-            </div>
-            <CalendarDays className="text-blue-700" size={22} />
-          </div>
-
-          <div className="space-y-4">
-            {upcomingEvents.map((event) => (
-              <div
-                key={event.title}
-                className="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50"
-              >
-                <div>
-                  <h3 className="text-sm font-semibold text-slate-800">
-                    {event.title}
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-1">{event.venue}</p>
-                  <span className="inline-block mt-2 text-xs text-blue-800 bg-blue-100 px-2 py-1 rounded-full">
-                    {event.category}
-                  </span>
+          {eventsError && <p role="alert" className="m-4 rounded-lg bg-red-50 p-3 text-xs text-red-700">{eventsError}</p>}
+          {loading ? <div className="space-y-3 p-5 sm:p-6"><div className="h-14 animate-pulse rounded-lg bg-slate-100" /><div className="h-14 animate-pulse rounded-lg bg-slate-100" /></div> : upcomingEvents.length ? (
+            <div className="divide-y divide-slate-100">
+              {upcomingEvents.map((event) => (
+                <div key={event.id} className="flex items-center gap-4 px-5 py-4 sm:px-6">
+                  <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-blue-100 text-center text-xs font-bold leading-tight text-ink">{shortDate(event.starts_at)}</div>
+                  <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-ink">{event.title}</p><p className="mt-1 flex items-center gap-1 truncate text-xs text-muted"><MapPin size={12} /> {event.location || "Online"}</p></div>
+                  <span className="hidden rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-semibold text-blue-900 sm:inline-flex">{event.category}</span>
                 </div>
-
-                <span className="text-xs font-semibold text-slate-600 whitespace-nowrap">
-                  {event.date}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Recent Announcements */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <div className="flex items-center justify-between mb-5">
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">
-                Recent Announcements
-              </h2>
-              <p className="text-sm text-slate-500 mt-1">
-                Important college updates
-              </p>
+              ))}
             </div>
-            <span className="text-blue-700 text-xl">📢</span>
+          ) : !eventsError && <EmptyState icon={CalendarDays} title="No upcoming events" detail="Published events will appear here." />}
+        </article>
+
+        <article className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sea">Quick access</p>
+          <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">Admin workspaces</h3>
+          <div className="mt-4 space-y-2">
+            <QuickLink to="/admin/complaints" label="Complaint queue" detail={stats ? `${number(stats.pending)} awaiting review` : loading ? "Loading report summary" : "Summary unavailable"} icon={ClipboardList} />
+            <QuickLink to="/admin/marketplace" label="Marketplace reports" detail="Review student listings" icon={FolderKanban} />
+            <QuickLink to="/admin/lost-found" label="Lost & found reports" detail="Review item reports" icon={MapPin} />
+            <QuickLink to="/admin/study-materials" label="Study materials" detail="Moderate shared resources" icon={BookOpen} />
           </div>
-
-          <div className="space-y-4">
-            {announcements.map((announcement) => (
-              <div
-                key={announcement.title}
-                className="border-b border-slate-100 pb-4 last:border-0"
-              >
-                <div className="flex justify-between gap-3">
-                  <h3 className="text-sm font-semibold text-slate-800">
-                    {announcement.title}
-                  </h3>
-                  <span className="text-xs text-slate-400 whitespace-nowrap">
-                    {announcement.date}
-                  </span>
-                </div>
-
-                <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                  {announcement.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Recent Campus Activity */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <h2 className="text-lg font-bold text-slate-900">
-          Recent Campus Activity
-        </h2>
-        <p className="text-sm text-slate-500 mt-1 mb-5">
-          A snapshot of recent administrative activity
-        </p>
-
-        <div className="space-y-4">
-          {recentActivity.map((activity, index) => (
-            <div key={index} className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0" />
-              <p className="text-sm text-slate-600">{activity}</p>
-            </div>
-          ))}
-        </div>
+          <div className="mt-5 flex items-center gap-2 rounded-xl bg-blue-50 px-3.5 py-3 text-xs text-blue-900"><TrendingUp size={15} className="shrink-0 text-sea" /><span>Metrics reflect current complaint records.</span></div>
+        </article>
       </section>
     </div>
   );
+}
+
+function MetricCard({ label, value, note, icon: Icon, tone, loading }) {
+  const tones = {
+    blue: "bg-blue-100 text-blue-800",
+    sand: "bg-slate-100 text-slate-700",
+    sky: "bg-blue-100 text-blue-800",
+    mint: "bg-blue-50 text-blue-800",
+  };
+  return (
+    <article className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5">
+      <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-semibold text-muted">{label}</p><p className="mt-3 font-display text-3xl font-semibold tabular-nums tracking-tight text-ink">{loading ? <span className="inline-block h-8 w-16 animate-pulse rounded bg-slate-100" /> : value == null ? "—" : number(value)}</p></div><span className={`grid size-10 place-items-center rounded-xl ${tones[tone]}`}><Icon size={19} /></span></div>
+      <p className="mt-3 text-[11px] text-muted">{note}</p>
+    </article>
+  );
+}
+
+function QuickLink({ to, label, detail, icon: Icon }) {
+  return (
+    <Link to={to} className="group flex items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-slate-50">
+      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-blue-50 text-sea"><Icon size={17} /></span>
+      <span className="min-w-0 flex-1"><span className="block truncate text-xs font-semibold text-ink group-hover:text-sea">{label}</span><span className="mt-0.5 block truncate text-[10px] text-muted">{detail}</span></span>
+      <ArrowRight size={15} className="shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-sea" />
+    </Link>
+  );
+}
+
+function EmptyState({ icon: Icon, title, detail }) {
+  return <div className="px-6 py-10 text-center"><Icon className="mx-auto text-sea" size={22} /><p className="mt-3 text-sm font-semibold text-ink">{title}</p><p className="mt-1 text-xs text-muted">{detail}</p></div>;
 }

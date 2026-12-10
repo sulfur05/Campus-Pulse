@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" fill="none" role="img" aria-label="CampusPulse Editorial Campus Quad Illustration">
+  <!-- Paper backdrop -->
+  <rect width="960" height="720" fill="#f5fbfc" />
+
+  <!-- Soft editorial sky bands (flat risograph-style shapes, no glossy gradients) -->
+  <circle cx="715" cy="195" r="128" fill="#e0f4f8" />
+  <circle cx="715" cy="195" r="82" fill="#9fdfee" fill-opacity="0.55" />
+  <path d="M90 500 C180 390 310 350 480 350 C650 350 790 395 875 500 Z" fill="#e8f5f7" />
+
+  <!-- Subtle distant campus wing (left) -->
+  <rect x="118" y="340" width="164" height="160" rx="4" fill="#d2e8ec" stroke="#21395d" stroke-width="2.5" />
+  <rect x="110" y="328" width="180" height="14" rx="3" fill="#60c0e4" stroke="#21395d" stroke-width="2.5" />
+  <!-- Left wing windows -->
+  <rect x="142" y="366" width="24" height="34" rx="12" fill="#f5fbfc" stroke="#21395d" stroke-width="2.2" />
+  <rect x="184" y="366" width="24" height="34" rx="12" fill="#f5fbfc" stroke="#21395d" stroke-width="2.2" />
+  <rect x="226" y="366" width="24" height="34" rx="12" fill="#f5fbfc" stroke="#21395d" stroke-width="2.2" />
+  <rect x="142" y="422" width="24" height="34" rx="12" fill="#9fdfee" stroke="#21395d" stroke-width="2.2" />
+  <rect x="184" y="422" width="24" height="34" rx="12" fill="#9fdfee" stroke="#21395d" stroke-width="2.2" />
+  <rect x="226" y="422" width="24" height="34" rx="12" fill="#9fdfee" stroke="#21395d" stroke-width="2.2" />
+
+  <!-- Subtle distant campus wing (right) -->
+  <rect x="678" y="352" width="164" height="148" rx="4" fill="#d2e8ec" stroke="#21395d" stroke-width="2.5" />
+  <rect x="670" y="340" width="180" height="14" rx="3" fill="#60c0e4" stroke="#21395d" stroke-width="2.5" />
+  <rect x="704" y="378" width="24" height="32" rx="12" fill="#f5fbfc" stroke="#21395d" stroke-width="2.2" />
+  <rect x="746" y="378" width="24" height="32" rx="12" fill="#f5fbfc" stroke="#21395d" stroke-width="2.2" />
+  <rect x="788" y="378" width="24" height="32" rx="12" fill="#f5fbfc" stroke="#21395d" stroke-width="2.2" />
+  <rect x="704" y="430" width="24" height="32" rx="12" fill="#9fdfee" stroke="#21395d" stroke-width="2.2" />
+  <rect x="746" y="430" width="24" height="32" rx="12" fill="#9fdfee" stroke="#21395d" stroke-width="2.2" />
+  <rect x="788" y="430" width="24" height="32" rx="12" fill="#9fdfee" stroke="#21395d" stroke-width="2.2" />
+
+  <!-- Main central academic building -->
+  <rect x="266" y="256" width="428" height="244" rx="6" fill="#ffffff" stroke="#21395d" stroke-width="3" />
+  <!-- Roof cornice & modern parapet -->
+  <rect x="254" y="240" width="452" height="18" rx="4" fill="#005a9b" stroke="#21395d" stroke-width="3" />
+  <!-- Central architectural crown / clock gable -->
+  <path d="M406 240 L480 176 L554 240 Z" fill="#21395d" stroke="#21395d" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="480" cy="214" r="14" fill="#9fdfee" stroke="#ffffff" stroke-width="2.5" />
+  <path d="M480 206 V214 L486 218" stroke="#21395d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Upper arcade / arched windows (subtle IIITL pointed arch nod) -->
+  <path d="M300 342 V304 C300 291 310 283 322 278 C334 283 344 291 344 304 V342 Z" fill="#e0f4f8" stroke="#21395d" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M366 342 V304 C366 291 376 283 388 278 C400 283 410 291 410 304 V342 Z" fill="#e0f4f8" stroke="#21395d" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M458 342 V304 C458 291 468 283 480 278 C492 283 502 291 502 304 V342 Z" fill="#9fdfee" stroke="#21395d" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M550 342 V304 C550 291 560 283 572 278 C584 283 594 291 594 304 V342 Z" fill="#e0f4f8" stroke="#21395d" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M616 342 V304 C616 291 626 283 638 278 C650 283 660 291 660 304 V342 Z" fill="#e0f4f8" stroke="#21395d" stroke-width="2.5" stroke-linejoin="round" />
+
+  <!-- Horizontal stringcourse -->
+  <line x1="266" y1="364" x2="694" y2="364" stroke="#21395d" stroke-width="2.5" />
+
+  <!-- Ground floor grand colonnade arches -->
+  <path d="M300 500 V416 C300 398 314 386 332 380 C350 386 364 398 364 416 V500 Z" fill="#005a9b" stroke="#21395d" stroke-width="2.6" />
+  <path d="M430 500 V406 C430 384 452 370 480 362 C508 370 530 384 530 406 V500 Z" fill="#21395d" stroke="#21395d" stroke-width="2.8" />
+  <!-- Inner illuminated foyer inside central arch -->
+  <path d="M446 500 V414 C446 398 461 388 480 382 C499 388 514 398 514 414 V500 Z" fill="#60c0e4" />
+  <rect x="466" y="424" width="28" height="76" fill="#9fdfee" />
+  <path d="M596 500 V416 C596 398 610 386 628 380 C646 386 660 398 660 416 V500 Z" fill="#005a9b" stroke="#21395d" stroke-width="2.6" />
+
+  <!-- Entrance plinth steps -->
+  <rect x="412" y="500" width="136" height="10" rx="2" fill="#d2e8ec" stroke="#21395d" stroke-width="2.4" />
+  <rect x="396" y="510" width="168" height="10" rx="2" fill="#9fdfee" stroke="#21395d" stroke-width="2.4" />
+
+  <!-- Courtyard botanical trees (clean geometric print style) -->
+  <!-- Left tree -->
+  <circle cx="204" cy="434" r="46" fill="#60c0e4" stroke="#21395d" stroke-width="2.6" />
+  <circle cx="178" cy="448" r="30" fill="#9fdfee" stroke="#21395d" stroke-width="2.4" />
+  <line x1="204" y1="452" x2="204" y2="520" stroke="#21395d" stroke-width="4" stroke-linecap="round" />
+  <line x1="204" y1="474" x2="184" y2="456" stroke="#21395d" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Right tree -->
+  <circle cx="766" cy="426" r="50" fill="#005a9b" stroke="#21395d" stroke-width="2.6" />
+  <circle cx="798" cy="446" r="32" fill="#60c0e4" stroke="#21395d" stroke-width="2.4" />
+  <line x1="766" y1="450" x2="766" y2="520" stroke="#21395d" stroke-width="4" stroke-linecap="round" />
+  <line x1="766" y1="472" x2="790" y2="454" stroke="#21395d" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Ground horizon & quad pathway -->
+  <line x1="72" y1="520" x2="888" y2="520" stroke="#21395d" stroke-width="3" stroke-linecap="round" />
+  <path d="M430 520 L370 610 H590 L530 520 Z" fill="#e0f4f8" stroke="#21395d" stroke-width="2.2" />
+
+  <!-- Minimalist editorial student figures walking in quad -->
+  <!-- Student 1 (left, carrying notebook) -->
+  <circle cx="326" cy="472" r="9" fill="#f5fbfc" stroke="#21395d" stroke-width="2.5" />
+  <path d="M314 494 C314 486 320 482 326 482 C332 482 338 486 338 494 L336 520 H316 Z" fill="#005a9b" stroke="#21395d" stroke-width="2.4" stroke-linejoin="round" />
+  <rect x="333" y="492" width="11" height="14" rx="2" fill="#9fdfee" stroke="#21395d" stroke-width="2" />
+
+  <!-- Student 2 (right, backpack) -->
+  <circle cx="628" cy="474" r="9" fill="#f5fbfc" stroke="#21395d" stroke-width="2.5" />
+  <rect x="636" y="486" width="10" height="18" rx="4" fill="#60c0e4" stroke="#21395d" stroke-width="2.2" />
+  <path d="M616 495 C616 487 622 483 628 483 C634 483 640 487 640 495 L638 520 H618 Z" fill="#21395d" stroke="#21395d" stroke-width="2.4" stroke-linejoin="round" />
+
+  <!-- Clean editorial UI callout cards (floating softly in sky margin, crisp ink border) -->
+  <!-- Top-left card: Notices / Circulars -->
+  <g transform="translate(106 146)">
+    <rect width="176" height="82" rx="12" fill="#ffffff" stroke="#21395d" stroke-width="2.5" />
+    <rect x="14" y="14" width="28" height="28" rx="8" fill="#e0f4f8" stroke="#005a9b" stroke-width="1.8" />
+    <rect x="21" y="22" width="14" height="3" rx="1.5" fill="#005a9b" />
+    <rect x="21" y="28" width="10" height="3" rx="1.5" fill="#60c0e4" />
+    <rect x="52" y="18" width="96" height="7" rx="3.5" fill="#21395d" />
+    <rect x="52" y="31" width="68" height="5" rx="2.5" fill="#8bb7c7" />
+    <rect x="14" y="54" width="54" height="14" rx="7" fill="#9fdfee" />
+    <rect x="76" y="54" width="84" height="14" rx="7" fill="#f1fafc" stroke="#d2e8ec" stroke-width="1.5" />
+  </g>
+
+  <!-- Top-right card: Campus Desk / Status -->
+  <g transform="translate(678 134)">
+    <rect width="176" height="78" rx="12" fill="#ffffff" stroke="#21395d" stroke-width="2.5" />
+    <circle cx="28" cy="28" r="13" fill="#21395d" />
+    <path d="M23 28 L26.5 31.5 L33.5 24.5" stroke="#9fdfee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="50" y="18" width="102" height="7" rx="3.5" fill="#21395d" />
+    <rect x="50" y="31" width="76" height="5" rx="2.5" fill="#8bb7c7" />
+    <rect x="16" y="52" width="144" height="10" rx="5" fill="#e8f5f7" />
+    <rect x="16" y="52" width="96" height="10" rx="5" fill="#60c0e4" />
+  </g>
+
+  <!-- Subtle editorial clouds / birds -->
+  <path d="M310 138 Q324 128 338 138 Q352 126 368 138" stroke="#8bb7c7" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M584 122 Q594 114 604 122 Q614 114 624 122" stroke="#8bb7c7" stroke-width="2.2" stroke-linecap="round" />
+</svg>

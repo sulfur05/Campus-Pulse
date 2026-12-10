@@ -123,7 +123,7 @@ export default function ReportComplaint() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-xl bg-ink py-3.5 text-sm font-semibold text-white transition hover:bg-deep-blue disabled:cursor-wait disabled:opacity-55"
+          className="w-full rounded-xl bg-accent py-3.5 text-sm font-semibold text-white transition hover:bg-accent-hover disabled:cursor-wait disabled:opacity-55"
         >
           {submitting ? "Analyzing & Submitting Report..." : "Submit Complaint"}
         </button>
