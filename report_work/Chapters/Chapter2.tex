@@ -1,0 +1,100 @@
+
+% Chapter 2: Literature Review
+
+\chapter{Literature Review}
+\label{Chapter2}
+
+\section{Introduction}
+
+The development of intelligent campus management systems involves several areas of research, including Natural Language Processing (NLP), text classification, semantic similarity, information retrieval and automated question answering.
+
+Existing research in these areas provides the foundation for developing systems that can understand student complaints, identify related issues and retrieve relevant institutional information. This chapter reviews the major concepts, techniques and technologies relevant to the development of CampusPulse.
+
+\section{Automated Complaint Management Systems}
+
+Traditional complaint management systems generally provide facilities for submitting complaints, storing records and tracking their status. However, many such systems rely on manual categorization and assignment of complaints to the appropriate departments.
+
+Manual processing can become inefficient when institutions receive a large number of complaints. Similar complaints may also be submitted by multiple students, making it difficult to identify recurring issues and avoid repetitive handling.
+
+Automated complaint management approaches aim to reduce this effort by incorporating text processing, classification and prioritization techniques. These approaches can organize complaints based on their content, identify important issues and help administrators manage reported problems more systematically.
+
+\section{Natural Language Processing and Text Classification}
+
+Natural Language Processing enables computers to process and understand human language. It is widely used in applications such as text classification, sentiment analysis, information extraction and automated question answering.
+
+Text classification involves assigning predefined categories to textual inputs based on their content. In complaint management, this technique can be used to categorize student complaints into areas such as connectivity, hostel services, infrastructure, sanitation and administration.
+
+Traditional classification approaches often rely on manually designed rules or machine learning algorithms trained on labelled datasets. However, understanding the actual meaning of a complaint can be challenging when students describe similar problems using different words or expressions.
+
+Modern language representation techniques address this limitation by converting text into numerical embeddings that capture semantic information. These representations allow systems to compare textual inputs based on their meaning rather than relying only on exact keyword matches.
+
+\section{Semantic Embeddings and Sentence Transformers}
+
+Word and sentence embeddings represent textual information in a numerical vector format. These representations allow computers to compare the semantic meaning of different text inputs.
+
+Reimers and Gurevych introduced Sentence-BERT (SBERT), a framework that generates semantically meaningful sentence embeddings and enables efficient similarity comparison between sentences \cite{reimers2019sentencebert}.
+
+Sentence Transformers provide a practical implementation of these techniques. Pre-trained models such as all-MiniLM-L6-v2 generate sentence embeddings that can be compared using similarity measures such as cosine similarity.
+
+In CampusPulse, the all-MiniLM-L6-v2 model is used to generate semantic representations of complaint descriptions. These representations support complaint classification by comparing complaints with predefined category descriptions. They are also used in duplicate complaint detection to identify complaints that describe similar issues despite differences in wording.
+
+\section{Semantic Similarity and Duplicate Detection}
+
+Duplicate detection is an important component of complaint management. Multiple students may report the same underlying issue using different descriptions, resulting in repeated records for a single campus problem.
+
+Semantic similarity techniques help identify such complaints by comparing their vector representations. One commonly used measure is cosine similarity, which calculates the similarity between two vectors based on the angle between them.
+
+The resulting similarity score indicates how closely two textual descriptions are related in meaning. However, textual similarity alone may not be sufficient to establish that two complaints represent the same incident.
+
+Additional contextual conditions, such as complaint location and submission time, can improve the relevance of duplicate detection by helping distinguish between unrelated issues that use similar descriptions.
+
+In CampusPulse, semantic similarity is evaluated along with location and a defined time window to identify potentially duplicate complaints. The resulting matches are presented for administrative review rather than automatically merging complaints. This allows administrators to verify whether the reported complaints represent the same underlying issue.
+
+\section{Complaint Classification and Priority Detection}
+
+Complaint classification and priority detection are important for organizing reported issues and directing them to the appropriate departments.
+
+Classification identifies the category of a complaint and recommends the department responsible for handling it. Semantic representations help identify the relevant category by considering the meaning of the complaint rather than depending entirely on specific keywords.
+
+Priority detection determines the level of attention required based on the severity and potential impact of the reported issue. Rule-based approaches can identify important keywords and predefined conditions to assign priority levels.
+
+In CampusPulse, semantic similarity-based classification is combined with rule-based priority detection. Complaints are organized into predefined priority levels: Critical, High, Medium and Low. This combination supports complaint organization and helps administrators identify issues that may require immediate attention.
+
+\section{Retrieval-Augmented Generation}
+
+Retrieval-Augmented Generation (RAG) combines information retrieval with language generation. Instead of relying only on information stored within a language model, a RAG-based system retrieves relevant information from an external knowledge source before generating a response.
+
+Lewis et al. introduced a RAG framework that combines a pre-trained language model with a retrieval component to improve knowledge-intensive question answering \cite{lewis2020rag}.
+
+A typical RAG pipeline involves the following stages:
+
+\begin{enumerate}
+    \item Extracting text from source documents.
+    \item Dividing the extracted text into smaller chunks.
+    \item Generating vector embeddings for the chunks.
+    \item Storing the embeddings and associated text in a vector database.
+    \item Retrieving relevant chunks based on a user's query.
+    \item Providing the retrieved information as context to a language model to generate a response.
+\end{enumerate}
+
+For CampusPulse, RAG forms the foundation of the campus knowledge assistant. It is designed to retrieve relevant information from institutional documents and use that information to generate responses to student queries related to campus procedures, facilities and institutional updates.
+
+\section{Vector Databases and Information Retrieval}
+
+Information retrieval techniques help identify relevant information from a collection of documents. Vector databases extend this functionality by storing numerical embeddings and supporting similarity-based searches.
+
+When a user submits a query, its embedding can be compared with stored document embeddings to retrieve the most relevant information. This approach allows retrieval systems to identify relevant content even when the wording of the query differs from that of the original document.
+
+Vector databases such as ChromaDB support embedding storage and similarity-based retrieval. These technologies are useful in RAG applications, where relevant document sections must be retrieved and supplied as context for response generation.
+
+In CampusPulse, vector-based retrieval supports the knowledge assistant by helping identify relevant sections from the available institutional documents.
+
+\section{Research Gap and Project Motivation}
+
+The reviewed techniques provide important approaches for text classification, semantic similarity, duplicate detection and document-based question answering. However, these capabilities address different aspects of information processing and complaint management.
+
+A campus environment requires a unified solution that supports both student information access and structured complaint handling. Complaint submission alone does not address the challenges of categorization, department recommendation, priority identification and recognition of potentially repeated issues. Similarly, a document-based question-answering system does not independently provide facilities for complaint tracking and administrative monitoring.
+
+CampusPulse addresses these requirements by integrating AI-based complaint intelligence, document-based information retrieval and centralized complaint management within a single platform.
+
+The proposed system combines semantic complaint classification, department recommendation, rule-based priority detection and semantic duplicate detection with a RAG-based campus knowledge assistant. Through dedicated student and administrator interfaces, the platform aims to simplify complaint submission, improve access to institutional information and support administrators in organizing and monitoring reported issues.

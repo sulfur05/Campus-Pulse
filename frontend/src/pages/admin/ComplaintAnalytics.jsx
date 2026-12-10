@@ -47,10 +47,10 @@ const categoryData = [
 ];
 
 const priorityData = [
-  { name: "Critical", value: 12, color: "#dc2626" },
-  { name: "High", value: 48, color: "#f97316" },
-  { name: "Medium", value: 105, color: "#eab308" },
-  { name: "Low", value: 150, color: "#64748b" },
+  { name: "Critical", value: 12, color: "#21395D" },
+  { name: "High", value: 48, color: "#005A9B" },
+  { name: "Medium", value: 105, color: "#60C0E4" },
+  { name: "Low", value: 150, color: "#9FDFEE" },
 ];
 
 const departmentData = [
@@ -62,12 +62,12 @@ const departmentData = [
 ];
 
 const COLORS = [
-  "#2563eb",
-  "#7c3aed",
-  "#0891b2",
-  "#059669",
-  "#d97706",
-  "#64748b",
+  "#21395D",
+  "#005A9B",
+  "#60C0E4",
+  "#9FDFEE",
+  "#21395D",
+  "#005A9B",
 ];
 
 export default function ComplaintAnalytics() {
@@ -226,7 +226,7 @@ export default function ComplaintAnalytics() {
                 type="monotone"
                 dataKey="received"
                 name="Received"
-                stroke="#2563eb"
+                stroke="#21395D"
                 strokeWidth={3}
                 dot={{ r: 4 }}
               />
@@ -234,7 +234,7 @@ export default function ComplaintAnalytics() {
                 type="monotone"
                 dataKey="resolved"
                 name="Resolved"
-                stroke="#059669"
+                stroke="#005A9B"
                 strokeWidth={3}
                 dot={{ r: 4 }}
               />
@@ -259,7 +259,7 @@ export default function ComplaintAnalytics() {
                   cy="80"
                   r="66"
                   fill="none"
-                  stroke="#e2e8f0"
+                  stroke="#D2E8EC"
                   strokeWidth="13"
                 />
                 <circle
@@ -267,7 +267,7 @@ export default function ComplaintAnalytics() {
                   cy="80"
                   r="66"
                   fill="none"
-                  stroke="#059669"
+                  stroke="#005A9B"
                   strokeWidth="13"
                   strokeDasharray={`${(stats.resolutionRate / 100) * 414.69} 414.69`}
                   strokeLinecap="round"
@@ -325,7 +325,7 @@ export default function ComplaintAnalytics() {
               <Bar
                 dataKey="value"
                 name="Complaints"
-                fill="#2563eb"
+                fill="#005A9B"
                 radius={[0, 5, 5, 0]}
                 barSize={19}
               />
@@ -406,13 +406,13 @@ export default function ComplaintAnalytics() {
             <Bar
               dataKey="resolved"
               name="Resolved"
-              fill="#059669"
+              fill="#005A9B"
               radius={[4, 4, 0, 0]}
             />
             <Bar
               dataKey="pending"
               name="Pending"
-              fill="#f59e0b"
+              fill="#60C0E4"
               radius={[4, 4, 0, 0]}
             />
           </BarChart>

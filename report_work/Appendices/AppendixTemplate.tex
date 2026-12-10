@@ -1,0 +1,88 @@
+
+% Appendix
+
+\chapter*{Appendix}
+\addcontentsline{toc}{chapter}{Appendix}
+
+\section*{A. Complaint Categories}
+
+The CampusPulse platform uses the following predefined categories for classifying student complaints. Each category is mapped to a corresponding department for further handling.
+
+\begin{enumerate}
+    \item \textbf{C01 -- Connectivity and Internet:} IT Department
+    \item \textbf{C02 -- Hostel Services:} Hostel Administration
+    \item \textbf{C03 -- Classroom Infrastructure:} Academic Infrastructure / Maintenance
+    \item \textbf{C04 -- Sanitation and Cleanliness:} Housekeeping / Sanitation
+    \item \textbf{C05 -- Electrical Issues:} Electrical Maintenance
+    \item \textbf{C06 -- Water and Plumbing:} Plumbing / Maintenance
+    \item \textbf{C07 -- Administration and Documentation:} Academic Administration
+    \item \textbf{C08 -- Fees and Finance:} Accounts / Finance
+    \item \textbf{C09 -- Safety and Security:} Campus Security
+    \item \textbf{C10 -- Other / Unclassified:} General Administration
+\end{enumerate}
+
+
+\section*{B. Complaint Priority Levels}
+
+The Complaint Intelligence module uses four priority levels to indicate the urgency and potential impact of reported issues.
+
+\begin{itemize}
+    \item \textbf{P1 -- Critical:} Emergency situations and serious safety risks requiring immediate attention.
+
+    \item \textbf{P2 -- High:} Major issues affecting multiple students, departments, or campus facilities.
+
+    \item \textbf{P3 -- Medium:} Regular complaints that require attention but do not indicate an immediate emergency.
+
+    \item \textbf{P4 -- Low:} Minor requests, suggestions, and cosmetic issues.
+\end{itemize}
+
+
+\section*{C. Complaint Intelligence Parameters}
+
+The Complaint Intelligence module uses the following parameters:
+
+\begin{itemize}
+    \item \textbf{Embedding Model:} \texttt{all-MiniLM-L6-v2}
+    \item \textbf{Classification Similarity Threshold:} 0.35
+    \item \textbf{Duplicate Detection Similarity Threshold:} 0.80
+    \item \textbf{Duplicate Detection Time Window:} 24 hours
+    \item \textbf{Similarity Measure:} Cosine similarity
+    \item \textbf{Priority Detection:} Rule-based keyword matching and affected-scope conditions
+\end{itemize}
+
+The classification threshold determines whether a complaint can be assigned to a predefined category. Complaints that do not satisfy the threshold are assigned to Other / Unclassified.
+
+Duplicate detection considers semantic similarity, normalized location matching, and the defined time window to identify potentially related complaints.
+
+
+\section*{D. Technologies Used}
+
+The major technologies and tools used in CampusPulse include:
+
+\begin{itemize}
+    \item React.js for frontend development.
+    \item Python and FastAPI for backend development.
+    \item SQLite for database management.
+    \item Sentence Transformers for semantic text analysis.
+    \item ChromaDB for vector storage and retrieval, if included in the final RAG implementation.
+    \item Retrieval-Augmented Generation (RAG) for document-based question answering.
+    \item Git and GitHub for version control and collaborative development.
+    \item Visual Studio Code for development.
+\end{itemize}
+
+
+\section*{E. Additional Project Materials}
+
+The following materials can be included to provide additional evidence of the system design, implementation, and testing:
+
+\begin{itemize}
+    \item Student and administrator interface screenshots.
+    \item Complaint submission and analysis examples.
+    \item Sample duplicate detection results.
+    \item Campus Information Assistant responses.
+    \item System architecture diagram.
+    \item API request and response examples.
+    \item Unit testing output.
+\end{itemize}
+
+% Add final screenshots, diagrams, and implementation examples here.

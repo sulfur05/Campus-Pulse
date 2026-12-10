@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="560" height="128" fill="none" role="img" aria-label="CampusPulse">
+  <defs>
+    <linearGradient id="cpw-ci-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#005a9b" />
+      <stop offset="100%" stop-color="#21395d" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cpw-ci-bg)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#9fdfee" stroke-opacity="0.22" stroke-width="1.5" />
+  <path d="M44.38 18.25 A18.5 18.5 0 1 0 44.38 45.75" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" />
+  <path d="M33.5 20.5 L40.5 24.5 L33.5 28.5 L26.5 24.5 Z" fill="#60c0e4" />
+  <rect x="30.75" y="31.25" width="5.5" height="12.5" rx="2.75" fill="#9fdfee" />
+
+  <text x="78" y="34" fill="#21395d" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.5">
+    Campus<tspan fill="#005a9b">Pulse</tspan>
+  </text>
+  <text x="79" y="50" fill="#4c6b85" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2.1">
+    IIIT LUCKNOW
+  </text>
+</svg>
