@@ -28,6 +28,10 @@ export default function StudentLayout() {
     { to: "/student/report", label: "Report an Issue", icon: "📝" },
     { to: "/student/complaints", label: "My Complaints", icon: "📋" },
     { to: "/student/chat", label: "AI Campus Assistant", icon: "✨" },
+    { to: "/student/events", label: "Events", icon: "📅" },
+    { to: "/student/marketplace", label: "Marketplace", icon: "🛍️" },
+    { to: "/student/lost-found", label: "Lost & Found", icon: "🔎" },
+    { to: "/student/study-materials", label: "Study Materials", icon: "📚" },
   ];
 
   return (
