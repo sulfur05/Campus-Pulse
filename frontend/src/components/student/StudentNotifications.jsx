@@ -1,13 +1,19 @@
 import { useCallback, useEffect, useState } from "react";
 import { Bell, Check } from "lucide-react";
 import { getStudentNotifications, markNotificationRead } from "../../api/complaints";
+import { getEventNotifications, markEventNotificationRead } from "../../api/events";
 
 export default function StudentNotifications() {
   const [items, setItems] = useState([]);
   const [open, setOpen] = useState(false);
 
   const refresh = useCallback(() => {
-    getStudentNotifications().then(setItems).catch(() => {});
+    Promise.all([getStudentNotifications(), getEventNotifications()])
+      .then(([complaints, events]) => setItems([
+        ...complaints.map((item) => ({ ...item, kind: "complaint" })),
+        ...events.map((item) => ({ ...item, kind: "event" })),
+      ].sort((a, b) => new Date(b.created_at) - new Date(a.created_at))))
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -19,7 +25,8 @@ export default function StudentNotifications() {
   const markRead = async (item) => {
     if (item.read_at) return;
     try {
-      await markNotificationRead(item.id);
+      if (item.kind === "event") await markEventNotificationRead(item.id);
+      else await markNotificationRead(item.id);
       setItems((current) => current.map((notification) => notification.id === item.id
         ? { ...notification, read_at: new Date().toISOString() }
         : notification));
@@ -44,7 +51,7 @@ export default function StudentNotifications() {
             <span className="mt-1 block text-[10px] text-slate-400">{new Date(item.created_at).toLocaleString("en-IN")}</span>
           </button>
         ))}
-        {!items.length && <p className="px-1 py-2 text-sm text-slate-500">No updates yet. We’ll show complaint status changes here.</p>}
+        {!items.length && <p className="px-1 py-2 text-sm text-slate-500">No updates yet.</p>}
       </div>}
     </section>
   );

@@ -13,6 +13,14 @@ import AllComplaints from "../pages/admin/AllComplaints";
 import ComplaintDetails from "../pages/admin/ComplaintDetails";
 import DuplicateComplaints from "../pages/admin/DuplicateComplaints";
 import ComplaintAnalytics from "../pages/admin/ComplaintAnalytics";
+import Events from "../pages/student/Events";
+import EventsAdmin from "../pages/admin/EventsAdmin";
+import Marketplace from "../pages/student/Marketplace";
+import MarketplaceAdmin from "../pages/admin/MarketplaceAdmin";
+import LostFound from "../pages/student/LostFound";
+import LostFoundAdmin from "../pages/admin/LostFoundAdmin";
+import StudyMaterials from "../pages/student/StudyMaterials";
+import StudyMaterialsAdmin from "../pages/admin/StudyMaterialsAdmin";
 
 function ProtectedStudentRoute({ children }) {
   const { user, isAuthLoading } = useAuth();
@@ -47,6 +55,10 @@ export default function AppRoutes() {
           <Route path="complaints" element={<AllComplaints />} />
           <Route path="complaints/duplicates" element={<DuplicateComplaints />} />
           <Route path="analytics" element={<ComplaintAnalytics />} />
+          <Route path="events" element={<EventsAdmin />} />
+          <Route path="marketplace" element={<MarketplaceAdmin />} />
+          <Route path="lost-found" element={<LostFoundAdmin />} />
+          <Route path="study-materials" element={<StudyMaterialsAdmin />} />
         </Route>
 
         {/* Public Student Verification */}
@@ -66,6 +78,10 @@ export default function AppRoutes() {
           <Route path="report" element={<ReportComplaint />} />
           <Route path="complaints" element={<TrackComplaints />} />
           <Route path="chat" element={<CampusChat />} />
+          <Route path="events" element={<Events />} />
+          <Route path="marketplace" element={<Marketplace />} />
+          <Route path="lost-found" element={<LostFound />} />
+          <Route path="study-materials" element={<StudyMaterials />} />
         </Route>
 
         {/* Fallback */}

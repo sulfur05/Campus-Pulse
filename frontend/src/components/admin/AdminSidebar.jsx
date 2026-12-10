@@ -4,7 +4,10 @@ import { NavLink } from "react-router-dom";
 const navItems = [
   { label: "College Overview", path: "/admin", icon: "🏠" },
   { label: "Complaints", path: "/admin/complaints", icon: "📋" },
-  { label: "Events", path: "/admin/events", icon: "📅", future: true },
+  { label: "Events", path: "/admin/events", icon: "📅" },
+  { label: "Marketplace", path: "/admin/marketplace", icon: "🛍️" },
+  { label: "Lost & Found", path: "/admin/lost-found", icon: "🔎" },
+  { label: "Study Materials", path: "/admin/study-materials", icon: "📚" },
   { label: "Announcements", path: "/admin/announcements", icon: "📢", future: true },
   { label: "Student Affairs", path: "/admin/students", icon: "🎓", future: true },
   { label: "Departments", path: "/admin/departments", icon: "🏢", future: true },
