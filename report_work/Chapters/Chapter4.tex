@@ -1,0 +1,279 @@
+
+% Chapter 4
+
+\chapter{System Design and Implementation}
+\label{Chapter4}
+
+\section{System Architecture}
+
+CampusPulse follows a modular client-server architecture consisting of a React-based frontend, a FastAPI backend, an SQLite database, and AI-based services. The architecture separates the student and administrator interfaces from the backend processing logic, allowing each component to perform its specific responsibilities.
+
+The major components of the system are:
+
+\begin{itemize}
+    \item \textbf{Student Frontend:} Provides authenticated access to complaint reporting and tracking, the campus information assistant, events, lost-and-found, marketplace, study materials, and notifications.
+
+    \item \textbf{Admin Frontend:} Provides administrators with complaint analytics and management, duplicate review, assignment and status controls, event management, and moderation tools for community content.
+
+    \item \textbf{Backend:} Acts as the central communication layer, handling API requests, application logic, database operations, and interactions with the AI modules.
+
+    \item \textbf{Complaint Intelligence Module:} Analyzes submitted complaints through semantic classification, department recommendation, rule-based priority detection, and duplicate complaint detection.
+
+    \item \textbf{Campus Information Assistant:} Uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from institutional documents and generate context-aware responses to student queries.
+
+    \item \textbf{Database:} Stores user and session records, complaints and their activity, events and RSVPs, notifications, listings, lost-and-found posts, study materials, and moderation records.
+\end{itemize}
+
+The frontend communicates with the backend through REST APIs. The backend coordinates the complaint processing and information retrieval workflows and provides the required results to the respective interfaces.
+
+% Insert the final architecture diagram here.
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.9\textwidth]{Images/system_architecture.png}
+%     \caption{CampusPulse System Architecture}
+%     \label{fig:architecture}
+% \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {Images/system_architecture.png}
+    \caption{Overall System Architecture of CampusPulse}
+    \label{fig:system_architecture}
+\end{figure}
+
+
+\section{Technology Stack}
+
+The platform uses the following technologies and tools:
+
+\begin{itemize}
+    \item \textbf{Frontend:} React.js for developing interactive student and administrator interfaces.
+
+    \item \textbf{Backend:} Python and FastAPI for implementing application logic and REST APIs.
+
+    \item \textbf{Database:} SQLite with SQLAlchemy ORM for persistent application records.
+
+    \item \textbf{Semantic Analysis:} Sentence Transformers, particularly the \texttt{all-MiniLM-L6-v2} model, for generating text embeddings and identifying semantic similarity.
+
+    \item \textbf{Similarity Measurement:} Cosine similarity for comparing complaint descriptions and identifying semantically related complaints.
+
+    \item \textbf{Priority Detection:} Python-based rule matching using predefined keywords and affected-scope conditions.
+
+    \item \textbf{Document Processing:} PDF text extraction and document chunking for preparing institutional documents for information retrieval.
+
+    \item \textbf{Vector Database:} ChromaDB persistent collections for storing and retrieving document chunks and embeddings in the RAG pipeline.
+
+    \item \textbf{Web Application:} React, Vite, React Router, and a utility-first CSS interface; the frontend communicates with the backend using credentialed HTTP requests.
+    \item \textbf{Authentication:} Email OTP delivery through configured SMTP for student verification, password-based administrator login, and HttpOnly session cookies.
+    \item \textbf{File Handling:} Backend-managed uploads and downloads for complaint attachments, listing images, lost-and-found images, and PDF study materials.
+    \item \textbf{Development Tools:} Visual Studio Code and Git-based source control.
+\end{itemize}
+
+
+\section{Student Interface Implementation}
+
+The student interface provides a centralized platform through which students can access campus services and interact with the complaint management system.
+
+Its main functionalities include:
+
+\begin{itemize}
+    \item \textbf{Student Dashboard:} Displays campus-related announcements, academic updates, events, and recent complaint information.
+
+    \item \textbf{Complaint Submission:} Allows students to report issues by providing a title, description, and location.
+
+    \item \textbf{Complaint Analysis:} Displays the category, recommended department, and priority assigned to a submitted complaint, along with possible duplicate information when available.
+
+    \item \textbf{Complaint Tracking:} Enables students to view their previously submitted complaints and monitor their current status.
+
+    \item \textbf{Campus Information Assistant:} Allows students to ask questions related to institutional documents, campus facilities, policies, and academic information.
+\end{itemize}
+
+The student portal also contains dedicated screens for events, marketplace listings, lost-and-found posts, and study materials. Workflows include event RSVP management; student-to-student post and listing creation, images and document handling, contact or claim requests, bookmarks, helpful votes, and content reporting. The interface also presents notifications and user-owned content views.
+
+Student authentication verifies an institutional email address through a time-limited OTP. After verification, an HttpOnly session cookie is used for authenticated API requests. Protected routes distinguish student and administrator roles.
+
+% Insert student dashboard, complaint submission, and complaint tracking screenshots here.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {Images/student_dashboard.png}
+    \caption{Student Dashboard of CampusPulse}
+    \label{fig:student_dashboard}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {Images/complaint_submission.png}
+    \caption{Student Complaint Submission Interface}
+    \label{fig:complaint_submission}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {Images/my_complaints.png}
+    \caption{Student Complaint Tracking Interface}
+    \label{fig:my_complaints}
+\end{figure}
+
+
+\section{Admin Interface Implementation}
+
+The administrator interface provides a centralized view for managing student complaints and monitoring their progress. It presents the information generated by the Complaint Intelligence module to assist administrators in reviewing and handling reported issues.
+
+The main functionalities include:
+
+\begin{itemize}
+    \item \textbf{Admin Dashboard:} Displays an overview of complaint-related information and statistics.
+
+    \item \textbf{Complaint Management:} Provides a consolidated view of complaints submitted by students.
+
+    \item \textbf{Complaint Analysis:} Displays the predicted category, recommended department, and priority level for each complaint.
+
+    \item \textbf{Duplicate Review:} Helps administrators examine complaints identified as potentially similar.
+
+    \item \textbf{Department Assignment:} Supports assigning complaints to the appropriate departments for further action.
+
+    \item \textbf{Status Management:} Allows administrators to update complaint statuses and track their progress.
+\end{itemize}
+
+The administrator remains responsible for reviewing AI-generated recommendations and making the necessary management decisions. Actual issue resolution is handled by the concerned campus departments.
+
+Additional administrator screens manage event drafts and publication, cancellation and archival, attendee lists, and reported content across marketplace listings, lost-and-found posts, and study materials. Moderation actions include reviewing or dismissing reports and hiding or restoring content.
+
+% Insert admin dashboard, complaint management, and duplicate review screenshots here.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {Images/admin_dashboard.png}
+    \caption{Administrator Dashboard}
+    \label{fig:admin_dashboard}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {Images/admin_complaints.png}
+    \caption{Administrator Complaint Management Interface}
+    \label{fig:admin_complaints}
+\end{figure}
+
+\section{Complaint Intelligence Implementation}
+
+The Complaint Intelligence module processes submitted complaints and generates information that assists administrators in organizing and prioritizing them. It consists of four major functionalities.
+
+\subsection{Complaint Classification}
+
+The system uses the pretrained \texttt{all-MiniLM-L6-v2} Sentence Transformer model to generate semantic embeddings of complaint descriptions.
+
+Each complaint embedding is compared with predefined category descriptions using cosine similarity. The category with the highest similarity score is selected when it satisfies the classification threshold of 0.35. If no category meets the threshold, the complaint is assigned to the Other or Unclassified category.
+
+The similarity score represents the semantic match between the complaint and the selected category description. It is not a calibrated probability.
+
+\subsection{Department Recommendation}
+
+After classification, the system uses a predefined category-to-department mapping to recommend the department responsible for handling the reported issue.
+
+This mapping connects each complaint category with its corresponding department, helping administrators identify the appropriate destination for further action.
+
+\subsection{Priority Detection}
+
+The priority detection component uses a rule-based approach rather than a trained machine learning model. It examines predefined keywords, the nature of the reported issue, and its affected scope to recommend one of four priority levels:
+
+\begin{itemize}
+    \item \textbf{Critical (P1):} Serious safety risks and emergency situations, such as fire, gas leaks, electric shocks, and medical emergencies.
+
+    \item \textbf{High (P2):} Major issues affecting multiple students, departments, or campus facilities, including widespread Wi-Fi and network outages.
+
+    \item \textbf{Medium (P3):} Regular complaints that require attention but do not indicate an immediate emergency or widespread disruption.
+
+    \item \textbf{Low (P4):} Minor requests, suggestions, and cosmetic issues that do not significantly affect campus operations.
+\end{itemize}
+
+The recommended priority helps administrators identify complaints that may require urgent attention.
+
+\subsection{Duplicate Complaint Detection}
+
+The duplicate detection component identifies potentially repeated complaints using semantic similarity.
+
+The system generates embeddings for complaint descriptions and compares them using cosine similarity. A similarity threshold of 0.80 is used to identify potentially related complaints. In addition to textual similarity, the system considers the complaint location and a 24-hour reporting time window.
+
+Complaints satisfying these conditions are returned as possible duplicates along with their similarity scores. These results are suggestions for administrative review and do not automatically merge complaints or confirm that they represent the same incident.
+
+Final confirmation and incident grouping are handled through the complaint management process.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {Images/duplicate_detection.png}
+    \caption{Potential Duplicate Complaint Detection}
+    \label{fig:duplicate_detection}
+\end{figure}
+
+
+\section{Campus Information Assistant Implementation}
+
+The Campus Information Assistant uses Retrieval-Augmented Generation (RAG) to answer student queries using information available in institutional documents.
+
+The implementation follows a document processing and retrieval pipeline consisting of the following steps:
+
+\begin{enumerate}
+    \item \textbf{Document Extraction:} Text is extracted from institutional PDF documents.
+
+    \item \textbf{Text Chunking:} The extracted content is divided into smaller chunks to make information retrieval more efficient.
+
+    \item \textbf{Embedding Generation:} Vector embeddings are generated for the document chunks to represent their semantic meaning.
+
+    \item \textbf{Vector Storage:} The generated embeddings and their associated text are stored in a vector database.
+
+    \item \textbf{Information Retrieval:} When a student submits a query, the system retrieves document chunks that are semantically relevant to the query.
+
+    \item \textbf{Response Generation:} The retrieved information is provided as context to a language model, which generates a response based on the available institutional content.
+\end{enumerate}
+
+By grounding responses in retrieved documents, the RAG approach helps provide context-aware answers to questions related to campus facilities, academic schedules, institutional policies, and other campus-related information.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {Images/campus_assistant.png}
+    \caption{Campus Information Assistant Interface}
+    \label{fig:campus_assistant}
+\end{figure}
+
+
+\section{Backend and Database Implementation}
+
+The backend acts as the central communication layer of CampusPulse. It is implemented using Python and FastAPI, which provide REST APIs for communication between the frontend interfaces and the application services.
+
+The backend is responsible for:
+
+\begin{itemize}
+    \item Receiving and processing complaint submissions from students.
+    \item Invoking the Complaint Intelligence module to obtain category, department, priority, and possible duplicate information.
+    \item Storing complaint records and their associated analysis results.
+    \item Retrieving complaint information for student and administrator interfaces.
+    \item Managing complaint status updates and related operations.
+    \item Coordinating requests to the Campus Information Assistant.
+\end{itemize}
+
+SQLite is used as the database for persistent storage. Complaint records include information such as the complaint title, description, location, category, recommended department, priority, status, and relevant timestamps.
+
+The relational data model also stores users, OTP challenges, rate-limit counters and revocable sessions; complaint updates, comments, attachments, assignments, duplicate-review decisions and notifications; event RSVPs and reminder schedules; and community-service records and reports. Event reminder dispatch runs as a backend background task and creates in-app notifications for due reminders. Uploaded complaint files, listing images, lost-and-found images, and study-material PDFs are handled through dedicated upload and download endpoints.
+
+This centralized backend and database design allows the different modules to exchange information and maintain consistent complaint records.
+
+
+\section{Integration of Modules}
+
+The major components of CampusPulse are integrated through the backend to provide a unified application.
+
+The complaint management workflow begins when a student submits a complaint through the student interface. The backend receives the complaint details and invokes the Complaint Intelligence module. The module analyzes the complaint and returns its predicted category, recommended department, priority level, and possible duplicate matches. The backend stores the complaint information and makes it available through the student and administrator interfaces.
+
+The administrator can then review the complaint, examine the AI-generated recommendations, assign it to the appropriate department, and update its status as it progresses towards resolution.
+
+The campus information workflow begins when a student submits a query through the Campus Information Assistant. The backend forwards the query to the RAG module, which retrieves relevant information from institutional documents and uses it to generate a contextual response. The response is then returned to the student interface.
+
+This modular integration brings together complaint management, AI-based complaint analysis, document-based information retrieval, campus event coordination, peer resource sharing, and moderation within one campus platform.
+
+% Add final application screenshots and implementation diagrams here.

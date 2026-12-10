@@ -52,33 +52,34 @@ export default function CampusChat() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto flex flex-col h-[calc(100vh-8rem)] bg-white rounded-2xl border border-slate-200 overflow-hidden">
+    <div className="mx-auto flex h-[min(760px,calc(100vh-10rem))] min-h-[480px] max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_32px_rgba(28,36,52,0.035)]">
       {/* Header */}
-      <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+      <div className="flex items-center justify-between border-b border-slate-200/80 bg-slate-50 p-4 sm:px-5">
         <div>
-          <h1 className="text-base font-bold text-slate-900">AI Campus Assistant</h1>
-          <p className="text-xs text-slate-500">Answers grounded in verified institutional documents</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sea">Campus knowledge desk</p>
+          <h1 className="mt-1 font-display text-lg font-semibold tracking-tight text-ink">AI Campus Assistant</h1>
+          <p className="text-xs text-muted">Answers grounded in verified institutional documents</p>
         </div>
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">
+        <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-900">
           RAG Verified
         </span>
       </div>
 
       {/* Chat Messages */}
-      <div className="flex-1 overflow-y-auto p-5 space-y-4">
+      <div className="flex-1 space-y-4 overflow-y-auto bg-white p-4 sm:p-6">
         {messages.map((msg, idx) => (
           <div key={idx} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
             <div
               className={`max-w-[80%] rounded-2xl p-4 space-y-2.5 ${
                 msg.role === "user"
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-100 text-slate-900 border border-slate-200"
+                ? "bg-deep-blue text-white"
+                  : "border border-slate-200 bg-blue-50 text-ink"
               }`}
             >
               <p className="text-sm leading-relaxed">{msg.text}</p>
               {msg.sources && msg.sources.length > 0 && (
                 <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-semibold text-slate-500 mr-1">Sources:</span>
+                  <span className="mr-1 text-[11px] font-semibold text-muted">Sources:</span>
                   {msg.sources.map((src, sIdx) => (
                     <CitationPill key={sIdx} source={src} />
                   ))}
@@ -90,7 +91,7 @@ export default function CampusChat() {
 
         {loading && (
           <div className="flex justify-start">
-            <div className="bg-slate-100 text-slate-500 text-xs px-4 py-3 rounded-2xl animate-pulse">
+            <div className="animate-pulse rounded-2xl border border-slate-200 bg-blue-50 px-4 py-3 text-xs text-muted">
               Searching institutional documents...
             </div>
           </div>
@@ -98,13 +99,13 @@ export default function CampusChat() {
       </div>
 
       {/* Suggested Prompts */}
-      <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 border-t border-slate-100 bg-slate-50 px-4 py-3">
         {quickPrompts.map((prompt) => (
           <button
             key={prompt}
             type="button"
             onClick={() => handleSend(prompt)}
-            className="text-xs px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-700 transition"
+            className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-deep-blue transition hover:border-sea hover:bg-blue-50"
           >
             {prompt}
           </button>
@@ -117,19 +118,19 @@ export default function CampusChat() {
           e.preventDefault();
           handleSend();
         }}
-        className="p-3 bg-white border-t border-slate-200 flex gap-2"
+        className="flex gap-2 border-t border-slate-200/80 bg-white p-3 sm:p-4"
       >
         <input
           type="text"
           placeholder="Ask about campus policies, circulars, events..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-sea focus:outline-none focus:ring-2 focus:ring-blue-200"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition disabled:opacity-50"
+          className="rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-deep-blue disabled:opacity-45"
         >
           Send
         </button>

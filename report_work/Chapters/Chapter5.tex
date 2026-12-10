@@ -1,0 +1,200 @@
+
+% Chapter 5
+
+\chapter{Results and Discussion}
+\label{Chapter5}
+
+\section{Introduction}
+
+This chapter presents the implemented capabilities of CampusPulse. Alongside complaint intelligence and campus information retrieval, the system provides authentication, campus events, student marketplace, lost-and-found, study-material sharing, notifications, and administrative moderation.
+
+The available functional test evidence in this report concerns the Complaint Intelligence module, including complaint classification, department recommendation, priority detection, and duplicate complaint detection. The other sections describe implemented application workflows and their role boundaries; no quantitative accuracy or user study results are claimed for those features.
+
+
+\section{Complaint Intelligence Results}
+
+The Complaint Intelligence module was tested using different complaint descriptions to evaluate its ability to classify campus-related issues, recommend appropriate departments, determine priority levels, and identify potentially repeated complaints.
+
+\subsection{Complaint Classification}
+
+The semantic classification module uses the pretrained \texttt{all-MiniLM-L6-v2} Sentence Transformer model to generate embeddings for complaint descriptions. These embeddings are compared with predefined category descriptions using cosine similarity.
+
+The category with the highest similarity score is selected when it satisfies the classification threshold of 0.35. Complaints that do not meet this threshold are assigned to the Other or Unclassified category.
+
+Testing demonstrated that complaints related to different campus facilities and services could be mapped to relevant categories and their corresponding departments.
+
+The supported complaint categories include:
+
+\begin{itemize}
+    \item Connectivity and Internet
+    \item Hostel Services
+    \item Classroom Infrastructure
+    \item Sanitation and Cleanliness
+    \item Electrical Issues
+    \item Water and Plumbing
+    \item Administration and Documentation
+    \item Fees and Finance
+    \item Safety and Security
+    \item Other / Unclassified
+\end{itemize}
+
+The classification results provide administrators with an initial categorization of complaints, reducing the need for manual classification of every submission.
+
+
+\subsection{Priority Detection}
+
+The priority detection module was tested against complaints representing different severity levels. It uses predefined keywords and affected-scope conditions to recommend one of four priority levels.
+
+The testing demonstrated the following behaviour:
+
+\begin{itemize}
+    \item \textbf{Critical (P1):} Emergency-related complaints involving situations such as fire, gas leaks, electric shocks, and medical emergencies are assigned the highest priority.
+
+    \item \textbf{High (P2):} Major issues affecting multiple students or campus facilities are assigned High priority. This includes widespread Wi-Fi and network outages.
+
+    \item \textbf{Medium (P3):} Regular complaints that require attention but do not indicate an emergency or widespread disruption receive Medium priority.
+
+    \item \textbf{Low (P4):} Minor suggestions, cosmetic issues, and non-urgent requests receive Low priority.
+\end{itemize}
+
+The results demonstrate that the rule-based approach can distinguish between complaints based on their severity and potential impact. The recommended priority helps administrators identify issues that may require immediate attention.
+
+
+\subsection{Duplicate Complaint Detection}
+
+The duplicate detection module was evaluated using complaints with similar and different descriptions, different locations, and different submission times.
+
+The module uses Sentence Transformer embeddings and cosine similarity to compare complaint descriptions. A similarity threshold of 0.80 is used to identify potentially related complaints. The system also considers an exact normalized location match and a reporting time window of 24 hours.
+
+Testing covered cases involving similar complaints, complaints reported at different locations, and complaints submitted outside the defined time window.
+
+The module returns possible matching complaint records along with their similarity scores. These matches are intended to assist administrators during complaint review and are not treated as automatically confirmed duplicates.
+
+This functionality can help administrators recognize repeated reports of the same issue and make more informed decisions during complaint management.
+
+
+\section{Module Testing}
+
+Unit testing was performed to verify the functionality and reliability of the Complaint Intelligence module. The tests covered individual components as well as the combined complaint analysis workflow.
+
+The test cases included:
+
+\begin{itemize}
+    \item Complaint classification for known categories.
+    \item Handling of complaints that do not match predefined categories.
+    \item Department recommendation based on predicted categories.
+    \item Priority detection across all four priority levels.
+    \item Identification of critical complaints.
+    \item Detection of potentially duplicate complaints.
+    \item Handling of complaints reported from different locations.
+    \item Handling of complaints submitted outside the 24-hour time window.
+    \item Integration of classification, priority detection, and duplicate detection.
+\end{itemize}
+
+A total of 15 test scenarios were executed successfully after updating the Wi-Fi priority handling logic.
+
+The successful execution of these tests indicates that the Complaint Intelligence module performs the expected operations for the tested scenarios. However, these test results represent functional verification and should not be interpreted as a measurement of classification accuracy on a large real-world dataset.
+
+
+\section{Overall System Discussion}
+
+CampusPulse integrates student-facing services and administrative complaint management into a unified platform.
+
+The Complaint Intelligence module supports complaint categorization and department recommendation through semantic analysis. Its rule-based priority detection helps distinguish complaints according to their severity, while duplicate detection identifies potentially related submissions for administrative review.
+
+The student interface provides facilities for submitting complaints, tracking their progress, and accessing campus-related information. The administrator interface provides a centralized view of submitted complaints and supports their review, assignment, and status management.
+
+The Campus Information Assistant uses Retrieval-Augmented Generation to retrieve relevant information from institutional documents and generate context-aware responses to student queries.
+
+The backend coordinates communication between these components and maintains complaint records.
+
+Overall, the integration of these functionalities demonstrates how AI-based analysis and centralized information management can support more organized campus operations, improve access to institutional information, and reduce repetitive manual effort in complaint handling.
+
+\section{Campus Service Workflows}
+
+The implemented application extends beyond complaint handling with four student-facing services and their corresponding administrative controls:
+
+\begin{itemize}
+    \item \textbf{Authentication and access control:} Students request an OTP at their institutional email address and verify it to establish a session. Administrator login is separate. Protected frontend routes and backend role checks gate student and administrator operations. The backend stores OTP challenges and sessions, supports logout revocation, and applies login attempt limits.
+    \item \textbf{Events:} Administrators create and edit event records, publish drafts, cancel or archive events, and view RSVP attendees. Students browse published events, RSVP or cancel, and access event notifications. A background service schedules in-app reminders 24 hours and one hour before events where applicable.
+    \item \textbf{Marketplace:} Students browse, filter, create and update listings, add images, and send or respond to contact requests. Listings can be reported. Administrators review reports and hide or restore listings. The workflow connects interested students; the application does not process a sale or payment.
+    \item \textbf{Lost and found:} Students publish lost or found posts with item details, date and location, attach images, submit claims, and report posts. Post owners review claims; administrators review reports and can hide or restore posts.
+    \item \textbf{Study materials:} Students upload PDF resources with course and subject metadata, browse and download materials, bookmark them, mark them helpful, and report concerns. Administrators review material reports and moderate visibility.
+\end{itemize}
+
+These workflows demonstrate the platform's broader role as a campus services portal. User-generated content remains subject to administrator moderation, while the workflow features support coordination and discovery rather than guaranteeing the correctness of listings, claims, or materials.
+
+
+
+\section{Results}
+
+The implementation of CampusPulse demonstrates the integration of
+complaint intelligence, campus information retrieval, and centralized
+complaint management within a single platform.
+
+The following results were observed from the implemented modules:
+
+\begin{itemize}
+
+    \item \textbf{Complaint Classification:}
+    The semantic classification module maps student complaints to
+    predefined categories using Sentence Transformer embeddings and
+    cosine similarity. Complaints that do not satisfy the classification
+    threshold are assigned to the Other or Unclassified category.
+
+    \item \textbf{Department Recommendation:}
+    Based on the predicted complaint category, the system recommends
+    the corresponding department to support the complaint-handling
+    process.
+
+    \item \textbf{Priority Detection:}
+    The rule-based priority detection component distinguishes between
+    Critical, High, Medium, and Low priority complaints based on
+    predefined keywords and affected-scope conditions.
+
+    \item \textbf{Duplicate Complaint Detection:}
+    The module identifies potentially related complaints by considering
+    semantic similarity, complaint location, and the 24-hour reporting
+    time window. These matches are provided for administrative review.
+
+    \item \textbf{Campus Information Retrieval:}
+    The Campus Information Assistant uses a Retrieval-Augmented
+    Generation approach to retrieve relevant information from
+    institutional documents and generate contextual responses to
+    student queries.
+
+    \item \textbf{Centralized Complaint Management:}
+    The student and administrator interfaces allow students to submit
+    and track complaints while enabling administrators to review,
+    assign, and manage complaints through a centralized platform.
+
+\end{itemize}
+
+Overall, the results demonstrate that CampusPulse brings together
+AI-based complaint analysis, document-based information retrieval,
+and complaint management to support more organized campus operations.
+The platform reduces the need for repetitive manual categorization
+and provides students with a centralized way to access campus
+services and information.
+
+
+% Insert the corresponding application screenshots and unit testing output here.
+
+
+\section{Limitations}
+
+Although CampusPulse provides an integrated approach to campus information access and complaint management, certain limitations remain:
+
+\begin{itemize}
+    \item \textbf{Classification Dependency:} Classification performance depends on the quality of predefined category descriptions and the selected similarity threshold. Complaints with ambiguous or insufficient descriptions may be assigned to the Other or Unclassified category.
+
+    \item \textbf{Rule-Based Priority Detection:} Priority detection relies on predefined keywords and affected-scope conditions. It may not fully interpret complex contextual information or unusual descriptions of an issue.
+
+    \item \textbf{Duplicate Detection:} The module identifies potentially similar complaints based on textual similarity, location, and submission time. Final confirmation requires administrative review.
+
+    \item \textbf{Document Dependency:} The Campus Information Assistant depends on the availability, completeness, and quality of institutional documents. Missing or outdated information may affect the relevance of retrieved responses.
+
+    \item \textbf{Evaluation Scope:} The current testing focuses on functional test scenarios. Evaluation on a larger collection of real-world campus complaints would be required to measure classification performance and duplicate detection effectiveness more comprehensively.
+\end{itemize}
+
+These limitations highlight areas where the platform can be further improved through additional data, enhanced contextual analysis, and more extensive evaluation.
