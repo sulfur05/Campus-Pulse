@@ -11,6 +11,7 @@ export const uploadLostFoundImages = (id, files) => {
   const body = new FormData(); files.forEach((file) => body.append("files", file));
   return apiRequest(`/lost-found/${id}/images`, { method: "POST", body, auth: true });
 };
+export const deleteLostFoundImage = (postId, imageId) => apiRequest(`/lost-found/${postId}/images/${imageId}`, { method: "DELETE", auth: true });
 export const submitLostFoundClaim = (id, message) => apiRequest(`/lost-found/${id}/claims`, { method: "POST", body: { message }, auth: true });
 export const getLostFoundClaims = (box) => apiRequest(`/lost-found/claims/${box}`, { auth: true });
 export const decideLostFoundClaim = (id, status) => apiRequest(`/lost-found/claims/${id}`, { method: "PATCH", body: { status }, auth: true });

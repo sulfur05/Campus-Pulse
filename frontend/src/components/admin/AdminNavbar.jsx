@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 
 const pageTitles = [
-  ["/admin/complaints/duplicates", "Duplicate review"],
   ["/admin/complaints", "Complaint management"],
   ["/admin/events", "Events"],
   ["/admin/marketplace", "Marketplace"],

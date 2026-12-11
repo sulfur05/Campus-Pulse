@@ -3,13 +3,11 @@ import { useNavigate } from "react-router-dom";
 import {
   Search,
   ClipboardList,
-  Clock3,
-  CheckCircle2,
   AlertCircle,
   XCircle,
   ArrowUpDown,
   RotateCcw,
-  Copy,
+  SlidersHorizontal,
 } from "lucide-react";
 
 import { getAllComplaints } from "../../api/adminComplaints";
@@ -46,32 +44,16 @@ function formatDate(date) {
   });
 }
 
-function StatCard({
-  title,
-  value,
-  icon: Icon,
-  color,
-  description,
-  onClick,
-  active,
-}) {
+function StatCard({ title, value, onClick, active }) {
   return (
     <button
+      type="button"
+      aria-pressed={active}
       onClick={onClick}
-      className={`text-left bg-white rounded-2xl border p-5 transition hover:shadow-md ${
-        active ? "border-blue-500 ring-2 ring-blue-100" : "border-slate-200"
-      }`}
+      className={`min-w-0 px-4 py-3 text-left transition-colors sm:px-5 ${active ? "bg-amber-50/70" : "hover:bg-slate-50"}`}
     >
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-medium text-slate-500">{title}</p>
-          <h2 className="text-2xl font-bold text-slate-900 mt-2">{value}</h2>
-        </div>
-        <div className={`p-3 rounded-xl ${color}`}>
-          <Icon size={21} />
-        </div>
-      </div>
-      <p className="text-xs text-slate-400 mt-3">{description}</p>
+      <p className={`truncate text-xs font-medium ${active ? "text-amber-900" : "text-slate-500"}`}>{title}</p>
+      <p className="mt-1 font-display text-2xl font-semibold tabular-nums text-ink">{value}</p>
     </button>
   );
 }
@@ -92,6 +74,7 @@ export default function AllComplaints() {
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
   const [sortOrder, setSortOrder] = useState("newest");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   async function loadComplaints() {
     try {
@@ -203,6 +186,8 @@ export default function AllComplaints() {
     }),
     [complaints],
   );
+  const extraFilterCount = [locationFilter, dateFrom, dateTo].filter(Boolean).length
+    + [priorityFilter, categoryFilter, departmentFilter].filter((value) => value !== "All").length;
 
   function resetFilters() {
     setSearch("");
@@ -217,36 +202,27 @@ export default function AllComplaints() {
   }
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-5">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">All Complaints</h1>
-          <p className="text-sm text-slate-500 mt-1">
-            View, monitor and manage complaints submitted across the campus.
-          </p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sea">Campus operations</p>
+          <h1 className="mt-1 font-display text-3xl font-semibold tracking-[-0.035em] text-ink">Complaints</h1>
+          <p className="mt-1 text-sm text-muted">Review, filter, and follow up on campus reports.</p>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => navigate("/admin/analytics")}
-            className="inline-flex items-center gap-2 rounded-lg bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-800"
+            className="rounded-lg px-3 py-2 text-sm font-semibold text-sea transition hover:bg-blue-50"
           >
             Analytics
           </button>
           
           <button
-            onClick={() => navigate("/admin/complaints/duplicates")}
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
-          >
-            <Copy size={16} />
-            Review Duplicates
-          </button>
-
-          <button
             onClick={loadComplaints}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
           >
             <RotateCcw size={16} />
             Refresh
@@ -255,33 +231,24 @@ export default function AllComplaints() {
       </div>
 
       {/* Statistics */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 divide-x divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200/80 bg-white sm:grid-cols-4 sm:divide-y-0">
         <StatCard
-          title="Total Complaints"
+          title="All complaints"
           value={stats.total}
-          icon={ClipboardList}
-          color="bg-blue-50 text-blue-700"
-          description="Show all complaints"
           onClick={() => setStatusFilter("All")}
           active={statusFilter === "All"}
         />
 
         <StatCard
-          title="Awaiting Review"
+          title="Awaiting review"
           value={stats.received}
-          icon={Clock3}
-          color="bg-amber-50 text-amber-700"
-          description="Newly submitted complaints"
           onClick={() => setStatusFilter("Received")}
           active={statusFilter === "Received"}
         />
 
         <StatCard
-          title="In Progress"
+          title="In progress"
           value={stats.inProgress}
-          icon={AlertCircle}
-          color="bg-violet-50 text-violet-700"
-          description="Currently being addressed"
           onClick={() => setStatusFilter("In Progress")}
           active={statusFilter === "In Progress"}
         />
@@ -289,9 +256,6 @@ export default function AllComplaints() {
         <StatCard
           title="Resolved"
           value={stats.resolved}
-          icon={CheckCircle2}
-          color="bg-emerald-50 text-emerald-700"
-          description="Successfully resolved"
           onClick={() => setStatusFilter("Resolved")}
           active={statusFilter === "Resolved"}
         />
@@ -306,145 +270,69 @@ export default function AllComplaints() {
               priorityFilter === "Critical" ? "All" : "Critical",
             );
           }}
-          className={`w-full flex items-center gap-3 rounded-xl px-4 py-3 text-left border transition ${
+          className={`flex w-fit max-w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition ${
             priorityFilter === "Critical"
-              ? "bg-red-100 border-red-300"
-              : "bg-red-50 border-red-200 hover:bg-red-100"
+              ? "bg-rose-100 border-rose-300"
+              : "bg-rose-50 border-rose-200 hover:bg-rose-100"
           }`}
         >
-          <AlertCircle className="text-red-600 shrink-0" size={20} />
-          <p className="text-sm text-red-800 flex-1">
+          <AlertCircle className="shrink-0 text-rose-600" size={16} />
+          <p className="text-xs text-rose-800">
             <strong>{stats.critical} critical priority</strong>{" "}
             {stats.critical === 1 ? "complaint requires" : "complaints require"}{" "}
-            attention.
+            attention
           </p>
-          <span className="text-xs font-semibold text-red-700">
-            {priorityFilter === "Critical" ? "Clear filter" : "View"}
+          <span className="text-xs font-semibold text-rose-700">
+            {priorityFilter === "Critical" ? "Clear" : "View"}
           </span>
         </button>
       )}
 
-      {/* Search and Filters */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
-        <div className="flex items-center gap-2">
-          <Search size={18} className="text-slate-500" />
-          <h2 className="font-semibold text-slate-800">
-            Search & Filter Complaints
-          </h2>
-        </div>
-
-        <div className="relative">
-          <Search
-            size={17}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-          />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by complaint ID, title, student ID, location..."
-            className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <input value={locationFilter} onChange={(e) => setLocationFilter(e.target.value)} placeholder="Filter by location" className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500" />
-          <label className="flex items-center gap-2 text-xs text-slate-500">From <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-200 px-2 py-2 text-sm text-slate-700" /></label>
-          <label className="flex items-center gap-2 text-xs text-slate-500">To <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-200 px-2 py-2 text-sm text-slate-700" /></label>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:border-blue-500"
-          >
-            <option value="All">All Statuses</option>
-            {STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {status}
-              </option>
-            ))}
+      <section aria-label="Complaint filters" className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5">
+        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_190px_190px_auto]">
+          <label className="relative min-w-0">
+            <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search ID, title, student, or location" className="w-full rounded-xl border border-slate-200 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100" />
+          </label>
+          <select aria-label="Filter by status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100">
+            <option value="All">All statuses</option>{STATUSES.map((status) => <option key={status} value={status}>{status}</option>)}
           </select>
-
-          <select
-            value={priorityFilter}
-            onChange={(e) => setPriorityFilter(e.target.value)}
-            className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:border-blue-500"
-          >
-            <option value="All">All Priorities</option>
-            {PRIORITIES.map((priority) => (
-              <option key={priority} value={priority}>
-                {priority}
-              </option>
-            ))}
-          </select>
-
-          <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:border-blue-500"
-          >
-            <option value="All">All Categories</option>
-            {categories.map((category) => (
-              <option key={category} value={category}>
-                {category}
-              </option>
-            ))}
-          </select>
-
-          <select
-            value={departmentFilter}
-            onChange={(e) => setDepartmentFilter(e.target.value)}
-            className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:border-blue-500"
-          >
-            <option value="All">All Departments</option>
-            {departments.map((department) => (
-              <option key={department} value={department}>
-                {department}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <button
-            onClick={resetFilters}
-            className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-700 font-medium"
-          >
-            <RotateCcw size={14} />
-            Reset filters
-          </button>
-
-          <div className="flex items-center gap-2">
-            <ArrowUpDown size={15} className="text-slate-500" />
-            <span className="text-xs text-slate-500">Sort by:</span>
-            <select
-              value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value)}
-              className="text-sm border border-slate-200 rounded-lg px-2.5 py-2 bg-white outline-none"
-            >
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-              <option value="priority">Highest priority</option>
+          <label className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 px-3">
+            <ArrowUpDown size={15} className="shrink-0 text-muted" />
+            <span className="shrink-0 text-xs text-muted">Sort</span>
+            <select aria-label="Sort complaints" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} className="min-w-0 flex-1 bg-transparent py-2.5 text-sm outline-none">
+              <option value="newest">Newest</option><option value="oldest">Oldest</option><option value="priority">Priority</option>
             </select>
-          </div>
+          </label>
+          <button type="button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((value) => !value)} className={`inline-flex items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition ${filtersOpen || extraFilterCount ? "border-amber-200 bg-amber-50 text-amber-900" : "border-slate-200 text-slate-700 hover:bg-slate-50"}`}>
+            <SlidersHorizontal size={16} /> Filters{extraFilterCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-white text-[10px]">{extraFilterCount}</span>}
+          </button>
         </div>
-      </div>
+
+        {filtersOpen && <div className="mt-4 grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-2 xl:grid-cols-6">
+          <input aria-label="Filter by location" value={locationFilter} onChange={(e) => setLocationFilter(e.target.value)} placeholder="Location" className="min-w-0 rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100" />
+          <label className="flex min-w-0 items-center gap-2 text-xs text-muted">From<input aria-label="From date" type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-200 px-2 py-2 text-sm text-slate-700" /></label>
+          <label className="flex min-w-0 items-center gap-2 text-xs text-muted">To<input aria-label="To date" type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-200 px-2 py-2 text-sm text-slate-700" /></label>
+          <select aria-label="Filter by priority" value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-amber-500"><option value="All">All priorities</option>{PRIORITIES.map((priority) => <option key={priority} value={priority}>{priority}</option>)}</select>
+          <select aria-label="Filter by category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-amber-500"><option value="All">All categories</option>{categories.map((category) => <option key={category} value={category}>{category}</option>)}</select>
+          <select aria-label="Filter by department" value={departmentFilter} onChange={(e) => setDepartmentFilter(e.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-amber-500"><option value="All">All departments</option>{departments.map((department) => <option key={department} value={department}>{department}</option>)}</select>
+        </div>}
+
+        {(extraFilterCount > 0 || search || statusFilter !== "All" || sortOrder !== "newest") && <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+          <p className="text-xs text-muted">Showing {filteredComplaints.length} of {complaints.length} complaints</p>
+          <button type="button" onClick={resetFilters} className="inline-flex items-center gap-1.5 text-xs font-semibold text-sea hover:text-ink"><RotateCcw size={13}/> Reset filters</button>
+        </div>}
+      </section>
 
       {/* Complaints Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between gap-3">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
+        <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
           <div>
-            <h2 className="font-bold text-slate-900">Complaint Records</h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <h2 className="font-semibold text-ink">Complaint records</h2>
+            <p className="mt-0.5 text-xs text-muted">
               {filteredComplaints.length} of {complaints.length} complaints
             </p>
           </div>
-
-          <span className="text-xs text-slate-400">
-            Select a record to view details
-          </span>
         </div>
 
         {loading ? (
@@ -496,9 +384,9 @@ export default function AllComplaints() {
                     onClick={() =>
                       navigate(`/admin/complaints/${complaint.id}`)
                     }
-                    className="hover:bg-blue-50/40 cursor-pointer transition"
+                    className="cursor-pointer transition hover:bg-slate-50"
                   >
-                    <td className="px-5 py-4 max-w-[260px]">
+                    <td className="max-w-[260px] px-5 py-3">
                       <p className="text-xs font-mono text-slate-400">
                         #{complaint.id}
                       </p>
@@ -510,23 +398,23 @@ export default function AllComplaints() {
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-slate-600">
+                    <td className="px-5 py-3 text-sm text-slate-600">
                       {complaint.student_id ?? "—"}
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-slate-600 max-w-[170px]">
+                    <td className="max-w-[170px] px-5 py-3 text-sm text-slate-600">
                       <span className="line-clamp-2">
                         {complaint.category || "Unclassified"}
                       </span>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-slate-600 max-w-[180px]">
+                    <td className="max-w-[180px] px-5 py-3 text-sm text-slate-600">
                       <span className="line-clamp-2">
                         {complaint.department || "Unassigned"}
                       </span>
                     </td>
 
-                    <td className="px-5 py-4">
+                    <td className="px-5 py-3">
                       <span
                         className={`inline-flex px-2.5 py-1 rounded-lg border text-xs font-semibold ${
                           PRIORITY_STYLES[complaint.priority] ||
@@ -537,15 +425,15 @@ export default function AllComplaints() {
                       </span>
                     </td>
 
-                    <td className="px-5 py-4">
+                    <td className="px-5 py-3">
                       <AdminStatusBadge status={complaint.status} />
                     </td>
 
-                    <td className="px-5 py-4 text-xs text-slate-500 whitespace-nowrap">
+                    <td className="whitespace-nowrap px-5 py-3 text-xs text-slate-500">
                       {formatDate(complaint.created_at)}
                     </td>
 
-                    <td className="px-5 py-4 text-slate-400">
+                    <td className="px-5 py-3 text-slate-400">
                       <span className="text-lg">›</span>
                     </td>
                   </tr>

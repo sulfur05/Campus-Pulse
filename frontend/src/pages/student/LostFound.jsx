@@ -3,7 +3,7 @@ import { API_BASE_URL } from "../../api/client";
 import { CalendarDays, MapPin, Search, ShieldAlert, X, Plus, RotateCcw } from "lucide-react";
 import {
   createLostFoundPost, decideLostFoundClaim, getLostFoundClaims, getLostFoundPosts,
-  getMyLostFoundPosts, reportLostFoundPost, submitLostFoundClaim, updateLostFoundPost,
+  deleteLostFoundImage, getMyLostFoundPosts, reportLostFoundPost, submitLostFoundClaim, updateLostFoundPost,
   uploadLostFoundImages,
 } from "../../api/lostFound";
 
@@ -14,6 +14,7 @@ export default function LostFound() {
   const [tab, setTab] = useState("browse"); const [items, setItems] = useState([]); const [claims, setClaims] = useState([]);
   const [postType, setPostType] = useState(""); const [category, setCategory] = useState(""); const [location, setLocation] = useState(""); const [search, setSearch] = useState(""); const [dateFrom, setDateFrom] = useState(""); const [dateTo, setDateTo] = useState("");
   const [formOpen, setFormOpen] = useState(false); const [editing, setEditing] = useState(null); const [form, setForm] = useState(blank); const [photos, setPhotos] = useState([]);
+  const [existingImages, setExistingImages] = useState([]); const [removedImageIds, setRemovedImageIds] = useState([]);
   const [claiming, setClaiming] = useState(null); const [claimMessage, setClaimMessage] = useState(""); const [reporting, setReporting] = useState(null);
   const [busy, setBusy] = useState(false); const [error, setError] = useState(""); const [notice, setNotice] = useState("");
 
@@ -27,13 +28,14 @@ export default function LostFound() {
   };
   useEffect(() => { load(); }, [tab, postType, category, location, search, dateFrom, dateTo]);
 
-  const resetForm = () => { setForm(blank); setEditing(null); setPhotos([]); setFormOpen(false); };
-  const editPost = (item) => { setEditing(item.id); setForm({ ...item, incident_date: new Date(item.incident_date).toISOString().slice(0, 16) }); setPhotos([]); setFormOpen(true); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const resetForm = () => { setForm(blank); setEditing(null); setPhotos([]); setExistingImages([]); setRemovedImageIds([]); setFormOpen(false); };
+  const editPost = (item) => { setEditing(item.id); setForm({ ...item, incident_date: new Date(item.incident_date).toISOString().slice(0, 16) }); setPhotos([]); setExistingImages(item.images || []); setRemovedImageIds([]); setFormOpen(true); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const savePost = async (e) => {
     e.preventDefault(); setBusy(true); setError(""); setNotice("");
     const payload = { ...form, incident_date: new Date(form.incident_date).toISOString(), verification_details: form.verification_details || null };
     try {
       const post = editing ? await updateLostFoundPost(editing, payload) : await createLostFoundPost(payload);
+      if (removedImageIds.length) await Promise.all(removedImageIds.map((imageId) => deleteLostFoundImage(post.id, imageId)));
       if (photos.length) await uploadLostFoundImages(post.id, photos);
       resetForm(); setTab("mine"); setItems(await getMyLostFoundPosts()); setNotice(editing ? "Post updated." : "Your post is live.");
     } catch (err) { setError(err.message); }
@@ -60,7 +62,17 @@ export default function LostFound() {
       {editing && <label className="text-sm font-medium">Post status<select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="mt-1 w-full rounded-lg border bg-white p-2.5"><option value="open">Open</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></label>}
       <label className="text-sm font-medium md:col-span-2">Description<textarea required minLength="10" maxLength="5000" rows="4" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Add useful details, but avoid sharing every identifying mark publicly." className="mt-1 w-full rounded-lg border p-2.5"/></label>
       <label className="text-sm font-medium md:col-span-2">Private verification detail (optional)<textarea maxLength="1500" rows="2" value={form.verification_details || ""} onChange={(e) => setForm({ ...form, verification_details: e.target.value })} placeholder="A detail only the true owner would know. Shared only after you accept a claim." className="mt-1 w-full rounded-lg border p-2.5"/></label>
-      <label className="text-sm font-medium md:col-span-2">Photos (up to 5, JPEG/PNG/WebP, 5 MB each)<input type="file" multiple accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhotos([...e.target.files].slice(0, 5))} className="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2"/></label>
+      <div className="space-y-2 md:col-span-2">
+        <p className="text-sm font-medium">Photos <span className="font-normal text-muted">(up to 5 total, JPEG/PNG/WebP, 5 MB each)</span></p>
+        {editing && existingImages.length > 0 && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+          {existingImages.map((image, index) => <div key={image.id} className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+            <img src={`${API_BASE_URL}${image.url}`} alt={`Current post photo ${index + 1}`} className="h-28 w-full object-cover" />
+            <button type="button" disabled={busy} onClick={() => { setExistingImages((current) => current.filter((entry) => entry.id !== image.id)); setRemovedImageIds((current) => [...current, image.id]); }} aria-label={`Remove photo ${index + 1}`} className="absolute right-2 top-2 grid size-7 place-items-center rounded-full bg-white/95 text-slate-700 shadow-sm transition hover:bg-red-50 hover:text-red-700 disabled:opacity-50"><X size={15} /></button>
+          </div>)}
+        </div>}
+        {existingImages.length < 5 && <label className="block text-sm text-muted">{photos.length ? `${photos.length} new photo${photos.length === 1 ? "" : "s"} selected` : "Add photos"}<input type="file" multiple accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhotos([...e.target.files].slice(0, 5 - existingImages.length))} className="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-amber-50 file:px-3 file:py-2 file:font-semibold file:text-amber-900" /></label>}
+        {existingImages.length === 5 && <p className="text-xs text-muted">Remove a current photo to add another.</p>}
+      </div>
       <div className="flex gap-2 md:col-span-2"><button disabled={busy} className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50">{busy ? "Saving…" : editing ? "Save changes" : "Publish post"}</button><button type="button" onClick={resetForm} className="rounded-lg border px-4 py-2.5 text-sm">Close</button></div>
     </form>}
     {tab === "browse" && <div className="grid gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 sm:grid-cols-2 lg:grid-cols-7"><label className="relative sm:col-span-2 lg:col-span-2"><Search size={17} className="absolute left-3 top-3 text-slate-400"/><input aria-label="Search lost and found" placeholder="Search items…" value={search} onChange={(e) => setSearch(e.target.value)} className="w-full rounded-lg border border-slate-200 py-2.5 pl-9 pr-3 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-100"/></label><select aria-label="Filter by post type" value={postType} onChange={(e) => setPostType(e.target.value)} className="min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-100"><option value="">Lost and found</option><option value="lost">Lost</option><option value="found">Found</option></select><select aria-label="Filter by category" value={category} onChange={(e) => setCategory(e.target.value)} className="min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-100"><option value="">All categories</option>{["Electronics", "ID / cards", "Keys", "Books", "Clothing", "Bag", "Jewelry", "Other"].map((x) => <option key={x}>{x}</option>)}</select><input aria-label="Filter location" placeholder="Location" value={location} onChange={(e) => setLocation(e.target.value)} className="min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-100"/><div className="flex min-w-0 gap-2 sm:col-span-2 lg:col-span-2"><input aria-label="From date" type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value ? `${e.target.value}T00:00:00` : "")} className="min-w-0 w-1/2 rounded-lg border border-slate-200 px-2 py-2 text-xs focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-100"/><input aria-label="To date" type="date" value={dateTo.slice(0, 10)} onChange={(e) => setDateTo(e.target.value ? `${e.target.value}T00:00:00` : "")} className="min-w-0 w-1/2 rounded-lg border border-slate-200 px-2 py-2 text-xs focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-100"/></div></div>}
