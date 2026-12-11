@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowDownRight, ArrowRight, CalendarDays, CircleHelp, FilePlus2,
-  MapPin, MoveUpRight, Sparkles,
+  ArrowDownRight, ArrowRight, CalendarDays, FilePlus2,
+  MapPin, MoveUpRight,
 } from "lucide-react";
 import { getStudentComplaints } from "../../api/complaints";
 import { getEvents } from "../../api/events";
@@ -50,16 +50,14 @@ export default function StudentDashboard() {
         </Link>
       </header>
 
-      <section className="relative overflow-hidden rounded-2xl bg-deep-blue px-6 py-7 text-white sm:px-8 sm:py-8">
-        <div className="absolute -right-8 -top-16 size-64 rounded-full border border-white/10" />
-        <div className="absolute -right-1 top-2 size-44 rounded-full border border-white/10" />
-        <div className="relative grid gap-7 md:grid-cols-[1.1fr_.9fr] md:items-end">
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-mint"><Sparkles size={13} /> Your campus, in motion</div>
-            <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-4xl">Small signals.<br />A better campus.</h2>
-            <p className="mt-3 max-w-md text-sm leading-6 text-white/70">Stay on top of your reports, find your people, and keep up with what’s next at IIIT Lucknow.</p>
+      <section className="rounded-2xl border border-amber-200/80 bg-amber-50/70 px-5 py-5 sm:px-7">
+        <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-700">Your campus at a glance</p>
+            <h2 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">Small signals make a better campus.</h2>
+            <p className="mt-1 max-w-xl text-sm leading-5 text-muted">Keep track of your reports and find what’s happening around IIIT Lucknow.</p>
           </div>
-          <div className="grid grid-cols-3 divide-x divide-white/15 rounded-xl border border-white/15 bg-ink/20 px-2 py-4 sm:px-4">
+          <div className="grid grid-cols-3 divide-x divide-amber-200/80 rounded-xl bg-white/80 px-2 py-3 sm:min-w-[390px] sm:px-4">
             <Stat label="All reports" value={complaints.length} loading={loading} />
             <Stat label="In progress" value={activeCount} loading={loading} />
             <Stat label="Resolved" value={resolvedCount} loading={loading} />
@@ -111,18 +109,10 @@ export default function StudentDashboard() {
         </section>
       </div>
 
-      <section className="grid gap-3 sm:grid-cols-2">
-        <Link to="/student/chat" className="group flex items-center gap-4 rounded-xl border border-slate-200/80 bg-blue-50 p-4 transition hover:border-sea/50 hover:bg-blue-100">
-          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white text-sea"><CircleHelp size={19} /></span><span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-ink">Ask the campus assistant</span><span className="mt-0.5 block text-xs text-muted">Find answers in campus resources</span></span><ArrowRight size={16} className="text-deep-blue transition group-hover:translate-x-1" />
-        </Link>
-        <Link to="/student/report" className="group flex items-center gap-4 rounded-xl border border-slate-200/80 bg-blue-100 p-4 transition hover:border-sea/50 hover:bg-blue-200">
-          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white text-deep-blue"><FilePlus2 size={18} /></span><span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-ink">Make campus better</span><span className="mt-0.5 block text-xs text-muted">Share an issue with the right team</span></span><ArrowRight size={16} className="text-deep-blue transition group-hover:translate-x-1" />
-        </Link>
-      </section>
     </div>
   );
 }
 
 function Stat({ label, value, loading }) {
-  return <div className="px-2 text-center sm:px-3"><p className="font-display text-2xl font-semibold tabular-nums text-white sm:text-3xl">{loading ? "—" : value}</p><p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/55 sm:text-[10px]">{label}</p></div>;
+  return <div className="px-2 text-center sm:px-3"><p className="font-display text-2xl font-semibold tabular-nums text-ink sm:text-3xl">{loading ? "—" : value}</p><p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-[10px]">{label}</p></div>;
 }
