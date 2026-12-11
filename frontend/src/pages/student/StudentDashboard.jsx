@@ -43,7 +43,6 @@ export default function StudentDashboard() {
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-sea">{today} <span className="px-1.5 text-slate-300">/</span> Student desk</p>
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-[40px]">Good to see you, {firstName}.</h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-muted">A clearer view of what’s happening across campus—and what needs your attention.</p>
         </div>
         <Link to="/student/report" className="inline-flex w-fit items-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-hover">
           <FilePlus2 size={17} /> Report an issue <ArrowRight size={15} />
@@ -55,7 +54,7 @@ export default function StudentDashboard() {
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-700">Your campus at a glance</p>
             <h2 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">Small signals make a better campus.</h2>
-            <p className="mt-1 max-w-xl text-sm leading-5 text-muted">Keep track of your reports and find what’s happening around IIIT Lucknow.</p>
+            <p className="mt-1 max-w-xl text-sm leading-5 text-muted">Every report helps campus teams know where to focus.</p>
           </div>
           <div className="grid grid-cols-3 divide-x divide-amber-200/80 rounded-xl bg-white/80 px-2 py-3 sm:min-w-[390px] sm:px-4">
             <Stat label="All reports" value={complaints.length} loading={loading} />

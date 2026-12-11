@@ -70,9 +70,8 @@ export default function StudentLayout() {
 
       <main className="min-w-0 flex-1 px-4 pb-8 pt-4 sm:px-6 md:px-8 md:py-7 xl:px-11">
         <div className="mx-auto w-full max-w-[1440px]">
-          <div className="mb-5 flex items-center justify-between md:mb-7">
-            <div className="flex items-center gap-2 text-xs font-medium text-muted"><span className="size-1.5 rounded-full bg-sea" /> Your campus, in one place</div>
-            <div className="flex items-center gap-3 text-xs text-muted md:hidden"><span className="flex items-center gap-2"><UserRound size={14} /> {user?.name?.split(" ")[0] || "Student"}</span><button onClick={handleLogout} className="font-semibold text-deep-blue">Sign out</button></div>
+          <div className="mb-5 flex items-center justify-end md:hidden">
+            <div className="flex items-center gap-3 text-xs text-muted"><span className="flex items-center gap-2"><UserRound size={14} /> {user?.name?.split(" ")[0] || "Student"}</span><button onClick={handleLogout} className="font-semibold text-deep-blue">Sign out</button></div>
           </div>
           <StudentNotifications />
           <Outlet />
