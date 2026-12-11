@@ -501,4 +501,7 @@ class StudyMaterialReport(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     reviewed_at = Column(DateTime, nullable=True)
 
+    material = relationship("StudyMaterial")
+    reporter = relationship("User")
+
     __table_args__ = (UniqueConstraint("material_id", "reporter_id", name="uq_material_reporter"),)
