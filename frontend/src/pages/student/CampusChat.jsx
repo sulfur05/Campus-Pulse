@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowRight, Bot, Send } from "lucide-react";
 import { askCampusAssistant } from "../../api/chat";
 import CitationPill from "../../components/student/CitationPill";
 
@@ -53,66 +54,59 @@ export default function CampusChat() {
 
   return (
     <div className="mx-auto flex h-[min(760px,calc(100vh-10rem))] min-h-[480px] max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_32px_rgba(28,36,52,0.035)]">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-200/80 bg-slate-50 p-4 sm:px-5">
+      <div className="flex items-center justify-between border-b border-slate-200/80 bg-white p-4 sm:px-5">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sea">Campus knowledge desk</p>
-          <h1 className="mt-1 font-display text-lg font-semibold tracking-tight text-ink">AI Campus Assistant</h1>
-          <p className="text-xs text-muted">Answers grounded in verified institutional documents</p>
+          <h1 className="mt-1 font-display text-lg font-semibold tracking-tight text-ink">Campus assistant</h1>
+          <p className="text-xs text-muted">Answers from campus circulars and official documents</p>
         </div>
-        <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-900">
-          RAG Verified
+        <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800">
+          Official sources
         </span>
       </div>
 
-      {/* Chat Messages */}
-      <div className="flex-1 space-y-4 overflow-y-auto bg-white p-4 sm:p-6">
-        {messages.map((msg, idx) => (
-          <div key={idx} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-            <div
-              className={`max-w-[80%] rounded-2xl p-4 space-y-2.5 ${
-                msg.role === "user"
-                ? "bg-deep-blue text-white"
-                  : "border border-slate-200 bg-blue-50 text-ink"
-              }`}
-            >
-              <p className="text-sm leading-relaxed">{msg.text}</p>
-              {msg.sources && msg.sources.length > 0 && (
-                <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 text-[11px] font-semibold text-muted">Sources:</span>
-                  {msg.sources.map((src, sIdx) => (
-                    <CitationPill key={sIdx} source={src} />
-                  ))}
-                </div>
-              )}
+      <div className={`flex-1 overflow-y-auto bg-gradient-to-b from-slate-50/70 to-white p-4 sm:p-6 ${messages.length === 1 ? "flex flex-col justify-center" : ""}`}>
+        <div className={`${messages.length === 1 ? "mx-auto w-full max-w-2xl space-y-5" : "space-y-4"}`}>
+          {messages.map((msg, idx) => (
+            <div key={idx} className={`flex items-start gap-2.5 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+              {msg.role === "assistant" && <span className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-800"><Bot size={17} /></span>}
+              <div
+                className={`max-w-[85%] space-y-2.5 rounded-2xl px-4 py-3 ${
+                  msg.role === "user"
+                    ? "rounded-br-md bg-deep-blue text-white"
+                    : "rounded-tl-md border border-blue-100 bg-blue-50/80 text-ink"
+                }`}
+              >
+                <p className="text-sm leading-relaxed">{msg.text}</p>
+                {msg.sources && msg.sources.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-200/80 pt-2">
+                    <span className="mr-1 text-[11px] font-semibold text-muted">Sources:</span>
+                    {msg.sources.map((src, sIdx) => <CitationPill key={sIdx} source={src} />)}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
 
-        {loading && (
-          <div className="flex justify-start">
-            <div className="animate-pulse rounded-2xl border border-slate-200 bg-blue-50 px-4 py-3 text-xs text-muted">
-              Searching institutional documents...
+          {messages.length === 1 && (
+            <div className="grid gap-2 sm:grid-cols-2">
+              {quickPrompts.map((prompt) => (
+                <button key={prompt} type="button" onClick={() => handleSend(prompt)} className="group flex min-h-12 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-left text-xs font-medium leading-5 text-slate-700 transition hover:border-amber-300 hover:bg-amber-50/50">
+                  <span>{prompt}</span><ArrowRight size={15} className="shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-amber-700" />
+                </button>
+              ))}
             </div>
-          </div>
-        )}
+          )}
+
+          {loading && (
+            <div className="flex items-start gap-2.5">
+              <span className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-800"><Bot size={17} /></span>
+              <div className="animate-pulse rounded-2xl rounded-tl-md border border-blue-100 bg-blue-50/80 px-4 py-3 text-xs text-muted">Searching campus documents…</div>
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Suggested Prompts */}
-      <div className="flex flex-wrap gap-2 border-t border-slate-100 bg-slate-50 px-4 py-3">
-        {quickPrompts.map((prompt) => (
-          <button
-            key={prompt}
-            type="button"
-            onClick={() => handleSend(prompt)}
-            className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-deep-blue transition hover:border-sea hover:bg-blue-50"
-          >
-            {prompt}
-          </button>
-        ))}
-      </div>
-
-      {/* Input Form */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -122,17 +116,18 @@ export default function CampusChat() {
       >
         <input
           type="text"
-          placeholder="Ask about campus policies, circulars, events..."
+          aria-label="Ask the campus assistant a question"
+          placeholder="Ask about campus policies, circulars, events…"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-sea focus:outline-none focus:ring-2 focus:ring-blue-200"
+          className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent-hover disabled:opacity-45"
+          className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-45 sm:px-5"
         >
-          Send
+          <span>Send</span><Send size={15} />
         </button>
       </form>
     </div>
