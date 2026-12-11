@@ -5,10 +5,20 @@
   --color-ink: #21395d;
   --color-deep-blue: #21395d;
   --color-sea: #005a9b;
-  --color-mint: #9fdfee;
+  --color-mint: #fff0c2;
   --color-sky: #60c0e4;
-  --color-accent: #005a9b;
-  --color-accent-hover: #004a80;
+  --color-accent: #c65a1e;
+  --color-accent-hover: #a84616;
+  --color-amber-50: #fff9e8;
+  --color-amber-100: #fff0c2;
+  --color-amber-200: #ffe08a;
+  --color-amber-300: #ffd05c;
+  --color-amber-400: #f6b638;
+  --color-amber-500: #e99a20;
+  --color-amber-600: #cf7418;
+  --color-amber-700: #a94f19;
+  --color-amber-800: #843d1b;
+  --color-amber-900: #63321b;
   --color-muted: #4c6b85;
   --font-sans: "Aptos", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Aptos Display", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
@@ -89,7 +99,7 @@
 body { margin: 0; min-width: 320px; min-height: 100vh; }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: #9fdfee; color: #21395d; }
+::selection { background: #fff0c2; color: #21395d; }
 
 .student-rail { background: #21395d; color: #fff; }
 .student-nav-link {
@@ -106,7 +116,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   transition: color 160ms ease, background 160ms ease;
 }
 .student-nav-link:hover { color: white; background: rgb(255 255 255 / 10%); }
-.student-nav-link.is-active { color: #21395d; background: #9fdfee; font-weight: 700; }
+.student-nav-link.is-active { color: #21395d; background: #fff0c2; font-weight: 700; }
 .student-nav-link svg { flex: 0 0 auto; }
 .admin-rail { background: #21395d; color: #fff; }
 .admin-nav-link {
@@ -123,9 +133,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   transition: color 160ms ease, background 160ms ease;
 }
 .admin-nav-link:hover { color: white; background: rgb(255 255 255 / 9%); }
-.admin-nav-link.is-active { color: #21395d; background: #9fdfee; font-weight: 700; }
+.admin-nav-link.is-active { color: #21395d; background: #fff0c2; font-weight: 700; }
 .admin-nav-link svg { flex: 0 0 auto; }
-.login-welcome-panel { background: linear-gradient(145deg, #f5fbfc 0%, #e8f5f9 100%); }
+.login-welcome-panel { background: linear-gradient(145deg, #f5fbfc 0%, #e8f5f9 72%, #fff4df 100%); }
 
 @media (min-width: 768px) {
   .student-nav-link { width: 100%; }

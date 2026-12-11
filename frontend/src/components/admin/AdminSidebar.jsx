@@ -1,25 +1,18 @@
 import { NavLink, useLocation } from "react-router-dom";
 import {
-  BarChart3, BookOpen, Building2, CalendarDays, ClipboardList, Copy,
-  GraduationCap, LayoutDashboard, Megaphone, Search, ShoppingBag,
+  BarChart3, BookOpen, CalendarDays, ClipboardList,
+  LayoutDashboard, Search, ShoppingBag,
 } from "lucide-react";
 import BrandLogo from "../BrandLogo";
 
 const navItems = [
   { label: "Overview", path: "/admin", icon: LayoutDashboard },
   { label: "Complaints", path: "/admin/complaints", icon: ClipboardList },
-  { label: "Duplicate review", path: "/admin/complaints/duplicates", icon: Copy },
   { label: "Analytics", path: "/admin/analytics", icon: BarChart3 },
   { label: "Events", path: "/admin/events", icon: CalendarDays },
   { label: "Marketplace", path: "/admin/marketplace", icon: ShoppingBag },
   { label: "Lost & found", path: "/admin/lost-found", icon: Search },
   { label: "Study materials", path: "/admin/study-materials", icon: BookOpen },
-];
-
-const comingSoon = [
-  { label: "Announcements", icon: Megaphone },
-  { label: "Student affairs", icon: GraduationCap },
-  { label: "Departments", icon: Building2 },
 ];
 
 export default function AdminSidebar() {
@@ -48,16 +41,6 @@ export default function AdminSidebar() {
           </NavLink>
         ))}
 
-        <div className="hidden pt-5 md:block">
-          <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/35">Coming later</p>
-          <div className="space-y-1">
-            {comingSoon.map(({ label, icon: Icon }) => (
-              <div key={label} aria-disabled="true" className="flex items-center gap-3 rounded-lg px-3 py-2 text-xs text-white/40">
-                <Icon size={15} /> <span className="flex-1">{label}</span><span className="text-[9px] uppercase tracking-wide">Soon</span>
-              </div>
-            ))}
-          </div>
-        </div>
       </nav>
 
       <div className="hidden border-t border-white/10 px-5 py-4 md:block">

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ArrowRight, Upload } from "lucide-react";
 import { submitComplaint, uploadComplaintAttachments } from "../../api/complaints";
 import ComplaintResultModal from "../../components/student/ComplaintResultModal";
 
@@ -53,70 +54,72 @@ export default function ReportComplaint() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <div>
+    <div className="mx-auto max-w-3xl space-y-5">
+      <div className="max-w-2xl">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-sea">Make a difference</p>
-        <h1 className="mt-1 font-display text-3xl font-semibold tracking-[-0.035em] text-ink">Report a campus issue</h1>
+        <h1 className="mt-1 font-display text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">Report a campus issue</h1>
         <p className="mt-2 text-sm leading-6 text-muted">
-          Our AI engine will automatically categorize your report, route it to the right department, and check for duplicate incidents.
+          Tell us what happened. We’ll route your report to the right team and check for similar issues.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_8px_32px_rgba(28,36,52,0.035)] sm:p-7">
+      <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_32px_rgba(28,36,52,0.035)] sm:space-y-6 sm:p-7">
         {error && (
           <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
             {error}
           </div>
         )}
 
-        <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-deep-blue">
-            Issue Title
-          </label>
-          <input
-            type="text"
-            required
-            placeholder="e.g., Wi-Fi is not working near reading hall"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-sea focus:outline-none focus:ring-2 focus:ring-blue-200"
-          />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="issue-title" className="mb-1.5 block text-sm font-semibold text-ink">Issue title</label>
+            <input
+              id="issue-title"
+              type="text"
+              required
+              placeholder="e.g., Wi-Fi not working in the reading hall"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="campus-location" className="mb-1.5 block text-sm font-semibold text-ink">Campus location</label>
+            <select
+              id="campus-location"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-ink focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200"
+            >
+              {locations.map((loc) => <option key={loc} value={loc}>{loc}</option>)}
+            </select>
+          </div>
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-deep-blue">Attachments <span className="font-normal normal-case text-muted">(Optional)</span></label>
-          <input type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp" onChange={(e) => setFiles(Array.from(e.target.files || []))} className="w-full text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-deep-blue hover:file:bg-blue-100" />
-          <p className="mt-1.5 text-xs text-muted">PDF, PNG, JPG, or WEBP · up to 8 MB each · maximum 5 files</p>
+          <p className="mb-1.5 text-sm font-semibold text-ink">Attachments <span className="font-normal text-muted">(optional)</span></p>
+          <input id="issue-attachments" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp" onChange={(e) => setFiles(Array.from(e.target.files || []))} className="peer sr-only" />
+          <label htmlFor="issue-attachments" className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-3 transition hover:border-amber-400 hover:bg-amber-50/50 peer-focus-visible:ring-2 peer-focus-visible:ring-amber-300">
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-amber-100 text-amber-800"><Upload size={18} /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-semibold text-ink">{files.length ? `${files.length} file${files.length === 1 ? "" : "s"} selected` : "Add photos or documents"}</span>
+              <span className="mt-0.5 block text-xs text-muted">PDF, PNG, JPG, or WEBP · up to 8 MB each · max 5 files</span>
+            </span>
+            <span className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-deep-blue">Browse</span>
+          </label>
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-deep-blue">
-            Campus Location
-          </label>
-          <select
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-ink focus:border-sea focus:outline-none focus:ring-2 focus:ring-blue-200"
-          >
-            {locations.map((loc) => (
-              <option key={loc} value={loc}>
-                {loc}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-deep-blue">
-            Detailed Description
-          </label>
+          <label htmlFor="issue-description" className="mb-1.5 block text-sm font-semibold text-ink">What happened?</label>
           <textarea
+            id="issue-description"
             rows={4}
             required
-            placeholder="Describe what happened, when it started, and any specific room or equipment numbers..."
+            placeholder="Include when it started and any useful details, such as a room or equipment number."
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm leading-6 text-ink placeholder:text-slate-400 focus:border-sea focus:outline-none focus:ring-2 focus:ring-blue-200"
+            className="w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm leading-6 text-ink placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200"
           />
         </div>
 
@@ -125,7 +128,7 @@ export default function ReportComplaint() {
           disabled={submitting}
           className="w-full rounded-xl bg-accent py-3.5 text-sm font-semibold text-white transition hover:bg-accent-hover disabled:cursor-wait disabled:opacity-55"
         >
-          {submitting ? "Analyzing & Submitting Report..." : "Submit Complaint"}
+          {submitting ? "Analyzing and submitting…" : <span className="inline-flex items-center justify-center gap-2">Submit report <ArrowRight size={16} /></span>}
         </button>
       </form>
 

@@ -11,7 +11,6 @@ import AdminLogin from "../pages/admin/AdminLogin";
 import CollegeOverview from "../pages/admin/CollegeOverview";
 import AllComplaints from "../pages/admin/AllComplaints";
 import ComplaintDetails from "../pages/admin/ComplaintDetails";
-import DuplicateComplaints from "../pages/admin/DuplicateComplaints";
 import ComplaintAnalytics from "../pages/admin/ComplaintAnalytics";
 import Events from "../pages/student/Events";
 import EventsAdmin from "../pages/admin/EventsAdmin";
@@ -53,7 +52,6 @@ export default function AppRoutes() {
           <Route index element={<CollegeOverview />} />
           <Route path="complaints/:id" element={<ComplaintDetails />} />
           <Route path="complaints" element={<AllComplaints />} />
-          <Route path="complaints/duplicates" element={<DuplicateComplaints />} />
           <Route path="analytics" element={<ComplaintAnalytics />} />
           <Route path="events" element={<EventsAdmin />} />
           <Route path="marketplace" element={<MarketplaceAdmin />} />

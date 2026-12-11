@@ -231,6 +231,26 @@ def upload_images(
     return [_image_response(image) for image in saved]
 
 
+@router.delete("/{post_id}/images/{image_id}", status_code=204)
+def delete_image(
+    post_id: int,
+    image_id: int,
+    db: Session = Depends(get_db),
+    student: models.User = Depends(get_current_student),
+):
+    image = db.query(models.LostFoundImage).join(models.LostFoundPost).filter(
+        models.LostFoundImage.id == image_id,
+        models.LostFoundImage.post_id == post_id,
+        models.LostFoundPost.author_id == student.id,
+    ).first()
+    if image:
+        path = UPLOAD_DIR / image.stored_filename
+        db.delete(image)
+        db.commit()
+        path.unlink(missing_ok=True)
+    return Response(status_code=204)
+
+
 @router.get("/{post_id}/images/{image_id}")
 def get_image(
     post_id: int,
